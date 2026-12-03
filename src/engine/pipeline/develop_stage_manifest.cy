@@ -9,6 +9,8 @@
 // it, and `edit_driven` says whether its parameters come from develop edits. A stage may be
 // declared without being executable, and executable without being edit driven.
 
+import { ImageDomain } from .engine.core.image_pipeline;
+
 const stage_contract_version: u32 = 2;
 const stage_name_bytes: usize = 24;
 const stage_descriptor_bytes: usize = 192;
@@ -31,16 +33,6 @@ pub enum StageKind: u32 {
     branch = 10,
     composite = 11,
     analysis = 12,
-}
-pub enum ImageDomain: u32 {
-    sensor_codes = 1,
-    normalized_mosaic = 2,
-    camera_linear_rgb = 3,
-    scene_linear_rgb = 4,
-    view_referred_rgb = 5,
-    output_ready = 6,
-    linear_srgb = 7,
-    encoded_srgb = 8,
 }
 pub enum StageMaturity: u32 {
     contract = 1,
@@ -155,80 +147,80 @@ fn composed_stage(
 pub fn declared_stages(): [:]StageContractEntry {
     return [
         // Capture colour.
-        declared_stage("exposure", StageKind.pointwise, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.promoted, "camera baseline exposure"),
-        declared_stage("working_white", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, "camera color matrix"),
-        declared_stage("white_point", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "sampled region evidence"),
-        declared_stage("profile", StageKind.domain_conversion, ImageDomain.camera_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "profile asset"),
+        declared_stage("exposure", StageKind.pointwise, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.promoted, "camera baseline exposure"),
+        declared_stage("working_white", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, "camera color matrix"),
+        declared_stage("white_point", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "sampled region evidence"),
+        declared_stage("profile", StageKind.domain_conversion, ImageDomain.camera_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "profile asset"),
 
         // Tone group, in the order the plan policy declares.
-        declared_stage("blacks", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "declared black pivot"),
-        declared_stage("shadows", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "declared shadow threshold"),
-        declared_stage("contrast", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, ""),
-        declared_stage("highlights", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "clip map"),
-        declared_stage("whites", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "clip map,white reference"),
-        declared_stage("tone_curve", StageKind.tonal_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "curve asset"),
-        declared_stage("auto_tone", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "histogram,clip map"),
-        declared_stage("auto_white_balance", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "camera color matrix"),
+        declared_stage("blacks", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "declared black pivot"),
+        declared_stage("shadows", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "declared shadow threshold"),
+        declared_stage("contrast", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, ""),
+        declared_stage("highlights", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "clip map"),
+        declared_stage("whites", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "clip map,white reference"),
+        declared_stage("tone_curve", StageKind.tonal_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "curve asset"),
+        declared_stage("auto_tone", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "histogram,clip map"),
+        declared_stage("auto_white_balance", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "camera color matrix"),
 
         // Colour group. `linear_chroma` composes today but is not driven by an edit yet.
-        declared_stage("linear_chroma", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, ""),
-        declared_stage("vibrance", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "luminance rule"),
-        declared_stage("hue", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "declared hue axis"),
-        declared_stage("local_chroma", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "mask weight rule"),
-        declared_stage("luminance_bands", StageKind.banded_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "band definition"),
-        declared_stage("hsl_grading", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "grading asset"),
-        declared_stage("channel_mixer", StageKind.linear_transform, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "matrix asset"),
-        declared_stage("gamut_map", StageKind.branch, ImageDomain.scene_linear_rgb, ImageDomain.output_ready, StageMaturity.contract, "rendering intent"),
+        declared_stage("linear_chroma", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, ""),
+        declared_stage("vibrance", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "luminance rule"),
+        declared_stage("hue", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "declared hue axis"),
+        declared_stage("local_chroma", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "mask weight rule"),
+        declared_stage("luminance_bands", StageKind.banded_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "band definition"),
+        declared_stage("hsl_grading", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "grading asset"),
+        declared_stage("channel_mixer", StageKind.linear_transform, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "matrix asset"),
+        declared_stage("gamut_map", StageKind.branch, ImageDomain.scene_linear_rgb_f32, ImageDomain.output_ready, StageMaturity.contract, "rendering intent"),
 
         // Detail and atmosphere. Each kernel declares its own domain, halo, and boundary rule.
-        declared_stage("raw_denoise", StageKind.neighbourhood, ImageDomain.normalized_mosaic, ImageDomain.normalized_mosaic, StageMaturity.contract, "sensor noise model,CFA phase"),
-        declared_stage("image_denoise", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "noise model"),
-        declared_stage("capture_sharpening", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "kernel radius"),
-        declared_stage("clarity", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "declared frequency band"),
-        declared_stage("texture", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "detail band"),
-        declared_stage("defringe", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "CFA phase"),
-        declared_stage("moire", StageKind.neighbourhood, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "CFA frequency"),
-        declared_stage("dehaze", StageKind.field, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "haze estimate,clip map"),
-        declared_stage("grain", StageKind.pointwise, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "declared seed"),
-        declared_stage("highlight_reconstruct", StageKind.neighbourhood, ImageDomain.normalized_mosaic, ImageDomain.normalized_mosaic, StageMaturity.contract, "clip map"),
+        declared_stage("raw_denoise", StageKind.neighbourhood, ImageDomain.linear_cfa_mosaic_f32, ImageDomain.linear_cfa_mosaic_f32, StageMaturity.contract, "sensor noise model,CFA phase"),
+        declared_stage("image_denoise", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "noise model"),
+        declared_stage("capture_sharpening", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "kernel radius"),
+        declared_stage("clarity", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "declared frequency band"),
+        declared_stage("texture", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "detail band"),
+        declared_stage("defringe", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "CFA phase"),
+        declared_stage("moire", StageKind.neighbourhood, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "CFA frequency"),
+        declared_stage("dehaze", StageKind.field, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "haze estimate,clip map"),
+        declared_stage("grain", StageKind.pointwise, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "declared seed"),
+        declared_stage("highlight_reconstruct", StageKind.neighbourhood, ImageDomain.linear_cfa_mosaic_f32, ImageDomain.linear_cfa_mosaic_f32, StageMaturity.contract, "clip map"),
 
         // Geometry and optics. A stage that moves pixel coordinates invalidates masks and analysis.
-        declared_stage("orientation", StageKind.region, ImageDomain.sensor_codes, ImageDomain.sensor_codes, StageMaturity.native, ""),
-        declared_stage("crop", StageKind.region, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "mask remapping"),
-        declared_stage("straighten", StageKind.region, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "mask remapping,boundary fill"),
-        declared_stage("perspective", StageKind.region, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "control points,mask remapping"),
-        declared_stage("lens_distortion", StageKind.region, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "lens model asset"),
-        declared_stage("vignetting", StageKind.field, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "lens model asset"),
-        declared_stage("tca", StageKind.region, ImageDomain.normalized_mosaic, ImageDomain.normalized_mosaic, StageMaturity.contract, "lens model asset"),
+        declared_stage("orientation", StageKind.region, ImageDomain.sensor_codes_u16, ImageDomain.sensor_codes_u16, StageMaturity.native, ""),
+        declared_stage("crop", StageKind.region, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "mask remapping"),
+        declared_stage("straighten", StageKind.region, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "mask remapping,boundary fill"),
+        declared_stage("perspective", StageKind.region, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "control points,mask remapping"),
+        declared_stage("lens_distortion", StageKind.region, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "lens model asset"),
+        declared_stage("vignetting", StageKind.field, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "lens model asset"),
+        declared_stage("tca", StageKind.region, ImageDomain.linear_cfa_mosaic_f32, ImageDomain.linear_cfa_mosaic_f32, StageMaturity.contract, "lens model asset"),
 
         // Mask operands and masked adjustment.
-        declared_stage("mask_geometry", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "source geometry"),
-        declared_stage("sky_mask", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "scene content"),
-        declared_stage("described_mask", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "mask geometry"),
-        declared_stage("linear_gradient", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "gradient endpoints"),
-        declared_stage("brush", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "stroke history"),
-        declared_stage("range_mask", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "selection bounds"),
-        declared_stage("local_adjust", StageKind.composite, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "base stage,mask weight rule"),
+        declared_stage("mask_geometry", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "source geometry"),
+        declared_stage("sky_mask", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "scene content"),
+        declared_stage("described_mask", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "mask geometry"),
+        declared_stage("linear_gradient", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "gradient endpoints"),
+        declared_stage("brush", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "stroke history"),
+        declared_stage("range_mask", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "selection bounds"),
+        declared_stage("local_adjust", StageKind.composite, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "base stage,mask weight rule"),
 
         // Output branch. Each branch carries its own identity.
-        declared_stage("view_transform", StageKind.branch, ImageDomain.scene_linear_rgb, ImageDomain.view_referred_rgb, StageMaturity.contract, "reference display"),
-        declared_stage("proof_transform", StageKind.branch, ImageDomain.view_referred_rgb, ImageDomain.output_ready, StageMaturity.contract, "destination profile,rendering intent"),
-        declared_stage("output_transform", StageKind.branch, ImageDomain.scene_linear_rgb, ImageDomain.output_ready, StageMaturity.native, ""),
-        declared_stage("working_to_linear_srgb", StageKind.domain_conversion, ImageDomain.scene_linear_rgb, ImageDomain.linear_srgb, StageMaturity.native, ""),
-        declared_stage("srgb_clip", StageKind.pointwise, ImageDomain.linear_srgb, ImageDomain.linear_srgb, StageMaturity.native, ""),
-        declared_stage("srgb_transfer", StageKind.domain_conversion, ImageDomain.linear_srgb, ImageDomain.encoded_srgb, StageMaturity.native, ""),
-        declared_stage("output_quantize", StageKind.domain_conversion, ImageDomain.encoded_srgb, ImageDomain.output_ready, StageMaturity.native, "precision policy"),
+        declared_stage("view_transform", StageKind.branch, ImageDomain.scene_linear_rgb_f32, ImageDomain.view_referred_rgb_f32, StageMaturity.contract, "reference display"),
+        declared_stage("proof_transform", StageKind.branch, ImageDomain.view_referred_rgb_f32, ImageDomain.output_ready, StageMaturity.contract, "destination profile,rendering intent"),
+        declared_stage("output_transform", StageKind.branch, ImageDomain.scene_linear_rgb_f32, ImageDomain.output_ready, StageMaturity.native, ""),
+        declared_stage("working_to_linear_srgb", StageKind.domain_conversion, ImageDomain.scene_linear_rgb_f32, ImageDomain.linear_srgb_f32, StageMaturity.native, ""),
+        declared_stage("srgb_clip", StageKind.pointwise, ImageDomain.linear_srgb_f32, ImageDomain.linear_srgb_f32, StageMaturity.native, ""),
+        declared_stage("srgb_transfer", StageKind.domain_conversion, ImageDomain.linear_srgb_f32, ImageDomain.encoded_srgb_f32, StageMaturity.native, ""),
+        declared_stage("output_quantize", StageKind.domain_conversion, ImageDomain.encoded_srgb_f32, ImageDomain.output_ready, StageMaturity.native, "precision policy"),
         declared_stage("output_profile", StageKind.branch, ImageDomain.output_ready, ImageDomain.output_ready, StageMaturity.native, "icc asset"),
         declared_stage("precision_class", StageKind.branch, ImageDomain.output_ready, ImageDomain.output_ready, StageMaturity.native, "precision policy"),
 
         // Analysis stages feed auxiliary values and never write pixels.
-        declared_stage("histogram", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, ""),
-        declared_stage("clip_map", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "white reference"),
-        declared_stage("region_statistics", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "region geometry"),
-        declared_stage("noise_estimate", StageKind.analysis, ImageDomain.normalized_mosaic, ImageDomain.normalized_mosaic, StageMaturity.contract, "CFA phase"),
-        declared_stage("sharpness_estimate", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "kernel radius"),
-        declared_stage("color_cast", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.contract, "camera color matrix"),
-        declared_stage("gamut_report", StageKind.analysis, ImageDomain.scene_linear_rgb, ImageDomain.output_ready, StageMaturity.contract, "destination gamut")
+        declared_stage("histogram", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, ""),
+        declared_stage("clip_map", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "white reference"),
+        declared_stage("region_statistics", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "region geometry"),
+        declared_stage("noise_estimate", StageKind.analysis, ImageDomain.linear_cfa_mosaic_f32, ImageDomain.linear_cfa_mosaic_f32, StageMaturity.contract, "CFA phase"),
+        declared_stage("sharpness_estimate", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "kernel radius"),
+        declared_stage("color_cast", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.contract, "camera color matrix"),
+        declared_stage("gamut_report", StageKind.analysis, ImageDomain.scene_linear_rgb_f32, ImageDomain.output_ready, StageMaturity.contract, "destination gamut")
     ];
 }
 
@@ -238,19 +230,19 @@ pub fn declared_stages(): [:]StageContractEntry {
 // No composed stage accepts a masked local application yet, so none reports the local scope bit.
 pub fn composed_stages(has_camera_matrix: bool, editable_white_balance: bool): [:]StageContractEntry {
     var stages: [:]StageContractEntry = [
-        composed_stage("exposure", StageKind.pointwise, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.promoted, 1, scope_global, edit_driven, "exposure", "camera baseline exposure", modes_delta, 1)
+        composed_stage("exposure", StageKind.pointwise, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.promoted, 1, scope_global, edit_driven, "exposure", "camera baseline exposure", modes_delta, 1)
     ];
     var position: u32 = 1;
     if has_camera_matrix and editable_white_balance {
         position = position + 1;
-        stages.push(composed_stage("working_white", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, 1, scope_global, edit_driven, "temp,tint", "camera color matrix", modes_delta_target, position));
+        stages.push(composed_stage("working_white", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, 1, scope_global, edit_driven, "temp,tint", "camera color matrix", modes_delta_target, position));
     }
     // The chroma stage composes with the fixed neutral value, so saturation is declared but the
     // stage is not driven by an edit yet.
     position = position + 1;
-    stages.push(composed_stage("linear_chroma", StageKind.chromatic_map, ImageDomain.scene_linear_rgb, ImageDomain.scene_linear_rgb, StageMaturity.native, 1, scope_global, fixed_parameters, "", "", modes_none, position));
+    stages.push(composed_stage("linear_chroma", StageKind.chromatic_map, ImageDomain.scene_linear_rgb_f32, ImageDomain.scene_linear_rgb_f32, StageMaturity.native, 1, scope_global, fixed_parameters, "", "", modes_none, position));
     position = position + 1;
-    stages.push(composed_stage("output_transform", StageKind.branch, ImageDomain.scene_linear_rgb, ImageDomain.output_ready, StageMaturity.native, 1, scope_global, fixed_parameters, "", "", modes_none, position));
+    stages.push(composed_stage("output_transform", StageKind.branch, ImageDomain.scene_linear_rgb_f32, ImageDomain.output_ready, StageMaturity.native, 1, scope_global, fixed_parameters, "", "", modes_none, position));
     return stages;
 }
 

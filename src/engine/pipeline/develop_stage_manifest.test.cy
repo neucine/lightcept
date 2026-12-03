@@ -1,4 +1,7 @@
 import .engine.pipeline.develop_stage_manifest;
+import .engine.core.image_pipeline;
+import { StageKind } from .engine.pipeline.develop_stage_manifest;
+import { ImageDomain, PipelinePosition } from .engine.core.image_pipeline;
 
 // Locate a row by name so coverage assertions never depend on table order.
 fn contract_index(has_camera_matrix: bool, editable_white_balance: bool, name: string): usize {
@@ -138,4 +141,46 @@ test "a composed stage states the value modes its controls accept" {
     // not yet a mode the plan executes. Working white accepts both spellings.
     assert(contract[contract_index(true, true, "exposure")].admitted_modes == 1);
     assert(contract[contract_index(true, true, "working_white")].admitted_modes == 3);
+}
+
+test "catalog domains are known and move only through declared transitions" {
+    const stages = develop_stage_manifest.declared_stages();
+    var index: usize = 0;
+    while index < stages.len() {
+        assert(image_pipeline.valid_domain_code(stages[index].input));
+        assert(image_pipeline.valid_domain_code(stages[index].output));
+        const input_position = image_pipeline.position_for_domain_code(stages[index].input);
+        const output_position = image_pipeline.position_for_domain_code(stages[index].output);
+        assert(input_position > 0 and output_position > 0);
+        assert(output_position >= input_position);
+
+        if stages[index].input != stages[index].output {
+            const kind = stages[index].kind;
+            assert(kind == StageKind.domain_conversion as u32
+                or kind == StageKind.branch as u32
+                or kind == StageKind.composite as u32
+                or kind == StageKind.analysis as u32
+            );
+        }
+        index = index + 1;
+    }
+}
+
+test "catalog domain names separate sample contracts from positions" {
+    assert(image_pipeline.domain_admitted_at(
+        PipelinePosition.mosaic_normalization,
+        ImageDomain.linear_cfa_mosaic_f32
+    ));
+    assert(image_pipeline.domain_admitted_at(
+        PipelinePosition.scene_develop,
+        ImageDomain.scene_linear_rgb_f32
+    ));
+    assert(image_pipeline.domain_admitted_at(
+        PipelinePosition.view_transform,
+        ImageDomain.encoded_srgb_f32
+    ));
+    assert(image_pipeline.domain_admitted_at(
+        PipelinePosition.output_transform,
+        ImageDomain.output_ready
+    ));
 }
