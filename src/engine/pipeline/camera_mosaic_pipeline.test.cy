@@ -52,10 +52,10 @@ test "shared camera mosaic route preserves both fitted and baseline preview byte
             no_cancel, 0
         ) == 0);
         assert(mosaic_render.render_oriented_bayer_preview_v8(
-            normalized[0..].ptr as! *const f32, 16, 4, 4,
-            image.cfa[0..].ptr as! *const u32, 4,
-            image.camera_to_xyz_d50[0..].ptr as! *const f64, 9,
-            reference[0..].ptr as! *u8, 64, 4, 4,
+            normalized[0..].ptr as~ *const f32, 16, 4, 4,
+            image.cfa[0..].ptr as~ *const u32, 4,
+            image.camera_to_xyz_d50[0..].ptr as~ *const f64, 9,
+            reference[0..].ptr as~ *u8, 64, 4, 4,
             0.0, expected_edit.exposure_ev as f64, mode as u32, 1,
             no_cancel, 0
         ) == 0);
@@ -104,10 +104,10 @@ test "shared RGB16 route preserves fitted export bytes" {
         no_cancel, 0
     ) == 0);
     assert(mosaic_render.render_oriented_bayer_rgb16_v8(
-        normalized[0..].ptr as! *const f32, 16, 4, 4,
-        image.cfa[0..].ptr as! *const u32, 4,
-        image.camera_to_xyz_d50[0..].ptr as! *const f64, 9,
-        reference[0..].ptr as! *u16, 48, 4, 4,
+        normalized[0..].ptr as~ *const f32, 16, 4, 4,
+        image.cfa[0..].ptr as~ *const u32, 4,
+        image.camera_to_xyz_d50[0..].ptr as~ *const f64, 9,
+        reference[0..].ptr as~ *u16, 48, 4, 4,
         0.0, 0.5, 2, 1, no_cancel, 0
     ) == 0);
     var index: usize = 0;
@@ -125,7 +125,7 @@ test "fitted working preview encodes to the existing neutral RGBA8 bytes" {
     var actual: [64]u8 = [0] ** 64;
     var expected: [64]u8 = [0] ** 64;
     assert(mosaic_render.prepare_oriented_working_preview(normalized[0..], 4, 4, cfa, matrix, working[0..], 4, 4, 1, no_cancel, 0) == 0);
-    assert(spatial_camera_pipeline.render_prepared_raw(working[0..].ptr as! *const f64, 48, actual[0..].ptr as! *u8, 64, 4, 4, 0.0, 0.0, 1.0, no_cancel, 0) == 0);
+    assert(spatial_camera_pipeline.render_prepared_raw(working[0..].ptr as~ *const f64, 48, actual[0..].ptr as~ *u8, 64, 4, 4, 0.0, 0.0, 1.0, no_cancel, 0) == 0);
     assert(mosaic_render.render_oriented_rgba8(normalized[0..], 4, 4, cfa, matrix, expected[0..], 4, 4, 0.0, 0.0, 2, 1, no_cancel, 0) == 0);
     var index: usize = 0;
     while index < 64 {

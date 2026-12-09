@@ -15,7 +15,7 @@ import std.math;
 
 fn read_double(input: *const f64, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 8) as! *const f64) as f64;
+        return *(((input as~ usize) + index * 8) as~ *const f64) as f64;
     }
 }
 
@@ -184,9 +184,9 @@ pub fn render_working_rgb16_with_color(input: *const f64, input_len: usize,
             warmth_percent, tint_percent, vibrance_percent, saturation_percent
         );
         unchecked {
-            *(((output as! usize) + offset * 2) as! *u16) = output_quantize.channel16(encoded.red);
-            *(((output as! usize) + (offset + 1) * 2) as! *u16) = output_quantize.channel16(encoded.green);
-            *(((output as! usize) + (offset + 2) * 2) as! *u16) = output_quantize.channel16(encoded.blue);
+            *(((output as~ usize) + offset * 2) as~ *u16) = output_quantize.channel16(encoded.red);
+            *(((output as~ usize) + (offset + 1) * 2) as~ *u16) = output_quantize.channel16(encoded.green);
+            *(((output as~ usize) + (offset + 2) * 2) as~ *u16) = output_quantize.channel16(encoded.blue);
         }
         pixel = pixel + 1;
     }
@@ -319,9 +319,9 @@ pub fn render_working_rgb16_with_detail(input: *const f64, input_len: usize,
                 );
                 const out = (row * width + column) * 3;
                 unchecked {
-                    *(((output as! usize) + out * 2) as! *u16) = output_quantize.channel16(encoded.red);
-                    *(((output as! usize) + (out + 1) * 2) as! *u16) = output_quantize.channel16(encoded.green);
-                    *(((output as! usize) + (out + 2) * 2) as! *u16) = output_quantize.channel16(encoded.blue);
+                    *(((output as~ usize) + out * 2) as~ *u16) = output_quantize.channel16(encoded.red);
+                    *(((output as~ usize) + (out + 1) * 2) as~ *u16) = output_quantize.channel16(encoded.green);
+                    *(((output as~ usize) + (out + 2) * 2) as~ *u16) = output_quantize.channel16(encoded.blue);
                 }
                 column = column + 1;
             }

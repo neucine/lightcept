@@ -143,7 +143,7 @@ fn write_u32(bytes: []u8, offset: usize, value: u32) {
     }
 }
 fn write_f64(bytes: []u8, offset: usize, value: f64) {
-    const bits = value as! u64;
+    const bits = value as~ u64;
     var index: usize = 0;
     while index < 8 {
         const shift = ((7 - index) * 8) as u32;

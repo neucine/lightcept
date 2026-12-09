@@ -11,7 +11,7 @@ fn cancel_if_stale(context: usize): bool {
 // Source bytes, sensor samples and all processing scratch are owned for this
 // invocation. Publication copies only a fully rendered RGBA8 frame.
 pub fn open(path: *const u8, generation: u32, exposure_tenths: i32, contrast_percent: i32, shadows_percent: i32, highlights_percent: i32, blacks_percent: i32, whites_percent: i32, warmth_percent: i32, tint_percent: i32, vibrance_percent: i32, saturation_percent: i32, clarity_percent: i32, texture_percent: i32): i32 {
-    if (path as! usize) == 0 {
+    if (path as~ usize) == 0 {
         return 4;
     }
     if exposure_tenths < -160 or exposure_tenths > 160 or contrast_percent < -100 or contrast_percent > 100 or shadows_percent < -100 or shadows_percent > 100 or highlights_percent < -100 or highlights_percent > 100 or blacks_percent < -100 or blacks_percent > 100 or whites_percent < -100 or whites_percent > 100 {
@@ -128,11 +128,11 @@ pub fn open(path: *const u8, generation: u32, exposure_tenths: i32, contrast_per
         clarity_percent: clarity_percent,
         texture_percent: texture_percent
     };
-    const status = preview_develop_plan.render(working[..].ptr as! *const f64, working.len(), output[..].ptr as! *u8, output.len(), width, height, prepared.baseline_exposure_ev, controls, cancel_if_stale, 0);
+    const status = preview_develop_plan.render(working[..].ptr as~ *const f64, working.len(), output[..].ptr as~ *u8, output.len(), width, height, prepared.baseline_exposure_ev, controls, cancel_if_stale, 0);
     if status != 0 {
         return status;
     }
-    const published = publish_frame(output[..].ptr as! *const u8, output.len(), width, height, generation);
+    const published = publish_frame(output[..].ptr as~ *const u8, output.len(), width, height, generation);
     if published != 0 {
         return published;
     }
@@ -143,14 +143,14 @@ pub fn open(path: *const u8, generation: u32, exposure_tenths: i32, contrast_per
         source_width = prepared.height;
         source_height = prepared.width;
     }
-    return publish_prepared(working[..].ptr as! *const f64, working.len(), baseline[0..].ptr as! *const f64, width, height, source_width, source_height, generation);
+    return publish_prepared(working[..].ptr as~ *const f64, working.len(), baseline[0..].ptr as~ *const f64, width, height, source_width, source_height, generation);
 }
 
 // Native borrowed buffers remain valid only for this synchronous render.
 pub fn render_cached(working: *const u8, working_bytes: usize, baseline: *const u8, output: *u8, output_bytes: usize, width: usize, height: usize, exposure_tenths: i32, contrast_percent: i32, shadows_percent: i32, highlights_percent: i32, blacks_percent: i32, whites_percent: i32, warmth_percent: i32, tint_percent: i32, vibrance_percent: i32, saturation_percent: i32, clarity_percent: i32, texture_percent: i32): i32 {
     var default_exposure: f64 = 0.0;
     unchecked {
-        default_exposure = *(baseline as! *const f64);
+        default_exposure = *(baseline as~ *const f64);
     }
     const controls: preview_develop_plan.Controls = {
         exposure_tenths: exposure_tenths,
@@ -166,5 +166,5 @@ pub fn render_cached(working: *const u8, working_bytes: usize, baseline: *const 
         clarity_percent: clarity_percent,
         texture_percent: texture_percent
     };
-    return preview_develop_plan.render(working as! *const f64, working_bytes / 8, output, output_bytes, width, height, default_exposure, controls, cancel_if_stale, 0);
+    return preview_develop_plan.render(working as~ *const f64, working_bytes / 8, output, output_bytes, width, height, default_exposure, controls, cancel_if_stale, 0);
 }

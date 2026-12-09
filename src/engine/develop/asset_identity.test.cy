@@ -4,16 +4,15 @@ import .engine.develop.channel_mixer;
 
 fn sample_curve(mid: f64): tone_curve.CurveAsset {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: mid
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: mid
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     return {
         version: 1,
         strength: 1.0,
@@ -37,16 +36,15 @@ test "curve key rejects one-bit node change" {
 test "curve key distinguishes negative zero endpoint" {
     const key = asset_identity.capture_curve(sample_curve(0.6));
     const nodes: [:]tone_curve.CurveNode = [{
-            input: -0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: -0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const changed: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -62,6 +60,6 @@ test "mixer key sees a one-bit coefficient change" {
     const key = asset_identity.capture_mixer(mixer);
     assert(key.valid and asset_identity.matches_mixer(key, mixer));
     const bits = asset_identity.float_bits(mixer.red_from_green);
-    mixer.red_from_green = (bits + 1) as! f64;
+    mixer.red_from_green = (bits + 1) as~ f64;
     assert(channel_mixer.valid(mixer) and not asset_identity.matches_mixer(key, mixer));
 }

@@ -64,7 +64,7 @@ pub fn rows(plan_kind: u32): [:]ParameterEntry {
 
 fn write_float(base: usize, offset: usize, value: f64): void {
     unchecked {
-        *((base + offset) as! *f64) = value;
+        *((base + offset) as~ *f64) = value;
     }
 }
 
@@ -91,11 +91,11 @@ fn describe_working_plan_parameters(plan_kind: u32, output: *u8, output_len: usi
         return 4;
     }
     const parameters = rows(plan_kind as u32);
-    const base = output as! usize;
+    const base = output as~ usize;
     var byte: usize = 0;
     while byte < max_parameters * descriptor_bytes {
         unchecked {
-            *((base + byte) as! *u8) = 0;
+            *((base + byte) as~ *u8) = 0;
         }
         byte = byte + 1;
     }
@@ -105,8 +105,8 @@ fn describe_working_plan_parameters(plan_kind: u32, output: *u8, output_len: usi
         index = index + 1;
     }
     unchecked {
-        *(count as! *u32) = parameters.len() as u32;
-        *(version as! *u32) = parameter_contract_version as u32;
+        *(count as~ *u32) = parameters.len() as u32;
+        *(version as~ *u32) = parameter_contract_version as u32;
     }
     return 0;
 }

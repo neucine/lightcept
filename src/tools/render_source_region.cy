@@ -71,8 +71,8 @@ fn translated_crop_region(source: []const u8, format: i32,
             return none;
         }
         var orientation: [1]u32 = [0];
-        if dng_orientation.probe(source.ptr as! *const u8, source.len(),
-            orientation[0..].ptr as! *u32, 1
+        if dng_orientation.probe(source.ptr as~ *const u8, source.len(),
+            orientation[0..].ptr as~ *u32, 1
         ) != 0 {
             return none;
         }

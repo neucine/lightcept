@@ -370,8 +370,8 @@ fn export_dng(source: []const u8, icc: []const u8,
         return 3;
     }
     var orientation: [1]u32 = [0];
-    const orientation_status = dng_orientation.probe(source.ptr as! *const u8,
-        source.len(), orientation[0..].ptr as! *u32, 1
+    const orientation_status = dng_orientation.probe(source.ptr as~ *const u8,
+        source.len(), orientation[0..].ptr as~ *u32, 1
     );
     if orientation_status != 0 {
         return orientation_status;

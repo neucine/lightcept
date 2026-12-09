@@ -127,7 +127,7 @@ fn supported_encoding(camera: u32, encoding: u32): bool {
 }
 
 pub fn inspect(input: *const u8, length: usize): NefStorage {
-    if (input as! usize) == 0 or not tiff.has_range(length, 0, 8) {
+    if (input as~ usize) == 0 or not tiff.has_range(length, 0, 8) {
         return empty(1);
     }
     if tiff.byte(input, 0) != 73 or tiff.byte(input, 1) != 73 or tiff.u16le(input, 2) != 42 {
@@ -314,7 +314,7 @@ pub fn inspect(input: *const u8, length: usize): NefStorage {
 // Resolve a qualified Nikon storage layout and its maker-note metadata in one
 // checked source view. No sensor codes or pixels are decoded here.
 pub fn inspect_source(source: []const u8): NefSource {
-    const storage = inspect(source.ptr as! *const u8, source.len());
+    const storage = inspect(source.ptr as~ *const u8, source.len());
     var result: NefSource = {
         storage: storage,
         maker: nef_makernote.parse(source[0..0], 0, 0),
@@ -323,7 +323,7 @@ pub fn inspect_source(source: []const u8): NefSource {
     if storage.status != 0 {
         return result;
     }
-    const input = source.ptr as! *const u8;
+    const input = source.ptr as~ *const u8;
     const root = tiff.u32le(input, 4) as usize;
     if value(input, root, 34665) is exif_offset {
         const exif = exif_offset as usize;

@@ -8,15 +8,15 @@ import std.math;
 
 fn read_sample(input: *const f32, index: usize): f32 {
     unchecked {
-        const address = (input as! usize) + index * 4;
-        return *(address as! *const f32);
+        const address = (input as~ usize) + index * 4;
+        return *(address as~ *const f32);
     }
 }
 
 fn write_sample(output: *f32, index: usize, value: f32): void {
     unchecked {
-        const address = (output as! usize) + index * 4;
-        *(address as! *f32) = value;
+        const address = (output as~ usize) + index * 4;
+        *(address as~ *f32) = value;
     }
 }
 
@@ -57,15 +57,15 @@ fn apply_working_contrast(input: *const f32, input_len: usize, output: *f32, out
 
 pub fn write_byte(output: *u8, index: usize, value: u8): void {
     unchecked {
-        const address = (output as! usize) + index;
-        *(address as! *u8) = value;
+        const address = (output as~ usize) + index;
+        *(address as~ *u8) = value;
     }
 }
 
 pub fn write_word(output: *u8, index: usize, value: u16): void {
     unchecked {
-        const address = (output as! usize) + index * 2;
-        *(address as! *u16) = value;
+        const address = (output as~ usize) + index * 2;
+        *(address as~ *u16) = value;
     }
 }
 
@@ -131,9 +131,9 @@ fn render_working_rgb16(input: *const f32, input_len: usize, output: *u16, outpu
             return 5;
         }
         const encoded = working_pixel.encode_working_srgb_plan_pixel(red, green, blue, plan);
-        write_word(output as! *u8, offset, quantize16(encoded.red));
-        write_word(output as! *u8, offset + 1, quantize16(encoded.green));
-        write_word(output as! *u8, offset + 2, quantize16(encoded.blue));
+        write_word(output as~ *u8, offset, quantize16(encoded.red));
+        write_word(output as~ *u8, offset + 1, quantize16(encoded.green));
+        write_word(output as~ *u8, offset + 2, quantize16(encoded.blue));
         pixel = pixel + 1;
     }
     return 0;
@@ -190,9 +190,9 @@ fn render_working_rgb16_chroma(input: *const f32, input_len: usize, output: *u16
             return 5;
         }
         const encoded = working_pixel.encode_working_srgb_plan_pixel(red, green, blue, plan);
-        write_word(output as! *u8, offset, quantize16(encoded.red));
-        write_word(output as! *u8, offset + 1, quantize16(encoded.green));
-        write_word(output as! *u8, offset + 2, quantize16(encoded.blue));
+        write_word(output as~ *u8, offset, quantize16(encoded.red));
+        write_word(output as~ *u8, offset + 1, quantize16(encoded.green));
+        write_word(output as~ *u8, offset + 2, quantize16(encoded.blue));
         pixel = pixel + 1;
     }
     return 0;
@@ -250,9 +250,9 @@ fn render_working_rgb16_contrast(input: *const f32, input_len: usize, output: *u
             return 5;
         }
         const encoded = working_pixel.encode_working_pixel_with_contrast(red as f64, green as f64, blue as f64, plan, slope);
-        write_word(output as! *u8, offset, quantize16(encoded.red));
-        write_word(output as! *u8, offset + 1, quantize16(encoded.green));
-        write_word(output as! *u8, offset + 2, quantize16(encoded.blue));
+        write_word(output as~ *u8, offset, quantize16(encoded.red));
+        write_word(output as~ *u8, offset + 1, quantize16(encoded.green));
+        write_word(output as~ *u8, offset + 2, quantize16(encoded.blue));
         pixel = pixel + 1;
     }
     return 0;
@@ -309,9 +309,9 @@ fn render_working_rgb16_split(input: *const f32, input_len: usize, output: *u16,
             return 5;
         }
         const encoded = working_pixel.encode_working_pixel_split(red as f64, green as f64, blue as f64, plan);
-        write_word(output as! *u8, offset, quantize16(encoded.red));
-        write_word(output as! *u8, offset + 1, quantize16(encoded.green));
-        write_word(output as! *u8, offset + 2, quantize16(encoded.blue));
+        write_word(output as~ *u8, offset, quantize16(encoded.red));
+        write_word(output as~ *u8, offset + 1, quantize16(encoded.green));
+        write_word(output as~ *u8, offset + 2, quantize16(encoded.blue));
         pixel = pixel + 1;
     }
     return 0;

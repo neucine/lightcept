@@ -37,28 +37,28 @@ pub fn decode_normalized(source: []const u8, samples: []u16, normalized: []f32,
     const strip = source[storage.strip_offset as usize..storage.strip_offset as usize + storage.strip_bytes as usize];
     var decoded: i32 = 2;
     if storage.encoding == nef_makernote.encoding_lossless_huffman {
-        decoded = nef_lossless.decode(strip.ptr as! *const u8, strip.len() as usize,
+        decoded = nef_lossless.decode(strip.ptr as~ *const u8, strip.len() as usize,
             storage.width as usize, storage.height as usize,
             maker.seeds[0] as u32, maker.seeds[1] as u32,
             maker.seeds[2] as u32, maker.seeds[3] as u32,
-            samples.ptr as! *u16, samples.len() as usize, cancelled, context
+            samples.ptr as~ *u16, samples.len() as usize, cancelled, context
         );
     } else if storage.encoding == nef_makernote.encoding_packed_14 {
-        decoded = nef_packed.decode(strip.ptr as! *const u8, strip.len() as usize,
+        decoded = nef_packed.decode(strip.ptr as~ *const u8, strip.len() as usize,
             storage.width as usize, storage.height as usize,
-            samples.ptr as! *u16, samples.len() as usize, cancelled, context
+            samples.ptr as~ *u16, samples.len() as usize, cancelled, context
         );
     }
     if decoded != 0 {
         return camera_mosaic.failed(decoded);
     }
-    const status = nef_sensor.normalize(samples.ptr as! *const u16, samples.len() as usize,
+    const status = nef_sensor.normalize(samples.ptr as~ *const u16, samples.len() as usize,
         storage.width as usize, storage.height as usize,
         maker.crop[0] as usize, maker.crop[1] as usize,
         maker.crop[2] as usize, maker.crop[3] as usize,
         maker.black[0] as u32, maker.black[1] as u32,
         maker.black[2] as u32, maker.black[3] as u32,
-        maker.white as u32, normalized.ptr as! *f32,
+        maker.white as u32, normalized.ptr as~ *f32,
         normalized.len() as usize, cancelled, context
     );
     if status != 0 {

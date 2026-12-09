@@ -41,7 +41,7 @@ fn render_fitted_rgba8(input: *const u8, length: usize, output: *u8,
 // invalid source size. Status 7 means cancellation. The callback is polled at
 // render row boundaries. A nonzero status leaves output undefined; discard it.
 pub fn render_fitted_raw(source: *const u8, source_len: usize, output: *u8, output_len: usize, width: usize, height: usize, cancelled: fn (usize): bool, context: usize): i32 {
-    if source as! usize == 0 or output as! usize == 0 or source_len < 8 or source_len > dng_preview_buffer.source_byte_limit() {
+    if source as~ usize == 0 or output as~ usize == 0 or source_len < 8 or source_len > dng_preview_buffer.source_byte_limit() {
         return 1;
     }
     if width == 0 or height == 0 or width > dng_preview_buffer.preview_side_limit() or height > dng_preview_buffer.preview_side_limit() {
@@ -68,7 +68,7 @@ pub fn render_fitted(source: []const u8, output: []u8, width: usize, height: usi
     if source.len() == 0 or output.len() == 0 {
         return 4;
     }
-    return render_fitted_raw(source.ptr as! *const u8, source.len(),
-        output.ptr as! *u8, output.len(), width, height, cancelled, context
+    return render_fitted_raw(source.ptr as~ *const u8, source.len(),
+        output.ptr as~ *u8, output.len(), width, height, cancelled, context
     );
 }

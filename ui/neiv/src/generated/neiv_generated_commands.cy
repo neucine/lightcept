@@ -27,10 +27,10 @@ export c("neiv_command_document_snapshot") fn neiv_command_document_snapshot(out
     unchecked {
         var index: usize = 0;
         while index < bytes.len() {
-            *(out as! *u8 + index) = bytes[index];
+            *(out as~ *u8 + index) = bytes[index];
             index = index + 1;
         }
-        * (out as! *u8 + bytes.len()) = 0;
+        * (out as~ *u8 + bytes.len()) = 0;
     }
     return bytes.len() as c_int;
 }

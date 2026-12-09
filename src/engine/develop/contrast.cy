@@ -62,7 +62,7 @@ fn contrast_slope_from_percent(percent: f64, output: *f64, output_len: usize): i
         return 4;
     }
     unchecked {
-        *(output as! *f64) = slope_from_percent(percent);
+        *(output as~ *f64) = slope_from_percent(percent);
     }
     return 0;
 }

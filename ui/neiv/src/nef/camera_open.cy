@@ -10,7 +10,7 @@ fn cancel_if_stale(context: usize): bool {
 // The source and all decode buffers are private to this invocation. Only a
 // completed frame and its fitted working RGB are published to the document.
 pub fn open(path: *const u8, generation: u32, exposure_tenths: i32, contrast_percent: i32, shadows_percent: i32, highlights_percent: i32, blacks_percent: i32, whites_percent: i32, warmth_percent: i32, tint_percent: i32, vibrance_percent: i32, saturation_percent: i32, clarity_percent: i32, texture_percent: i32): i32 {
-    if (path as! usize) == 0 or exposure_tenths < -40 or exposure_tenths > 40 or contrast_percent < -100 or contrast_percent > 100 or shadows_percent < -100 or shadows_percent > 100 or highlights_percent < -100 or highlights_percent > 100 or blacks_percent < -100 or blacks_percent > 100 or whites_percent < -100 or whites_percent > 100 {
+    if (path as~ usize) == 0 or exposure_tenths < -40 or exposure_tenths > 40 or contrast_percent < -100 or contrast_percent > 100 or shadows_percent < -100 or shadows_percent > 100 or highlights_percent < -100 or highlights_percent > 100 or blacks_percent < -100 or blacks_percent > 100 or whites_percent < -100 or whites_percent > 100 {
         return 4;
     }
     if should_cancel() {
@@ -95,14 +95,14 @@ pub fn open(path: *const u8, generation: u32, exposure_tenths: i32, contrast_per
         clarity_percent: clarity_percent,
         texture_percent: texture_percent
     };
-    const status = preview_develop_plan.render(working[..].ptr as! *const f64, working.len(), output[..].ptr as! *u8, output.len(), width, height, 0.0, controls, cancel_if_stale, 0);
+    const status = preview_develop_plan.render(working[..].ptr as~ *const f64, working.len(), output[..].ptr as~ *u8, output.len(), width, height, 0.0, controls, cancel_if_stale, 0);
     if status != 0 {
         return status;
     }
-    const published = publish_frame(output[..].ptr as! *const u8, output.len(), width, height, generation);
+    const published = publish_frame(output[..].ptr as~ *const u8, output.len(), width, height, generation);
     if published != 0 {
         return published;
     }
     const baseline: [1]f64 = [0.0];
-    return publish_prepared(working[..].ptr as! *const f64, working.len(), baseline[0..].ptr as! *const f64, width, height, visual_width, visual_height, generation);
+    return publish_prepared(working[..].ptr as~ *const f64, working.len(), baseline[0..].ptr as~ *const f64, width, height, visual_width, visual_height, generation);
 }

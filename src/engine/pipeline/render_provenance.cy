@@ -256,16 +256,16 @@ fn describe_render_provenance(
     var index: usize = 0;
     while index < max_provenance_rows {
         if index < entries.len() {
-            write_row(rows as! usize, index, entries[index]);
+            write_row(rows as~ usize, index, entries[index]);
         } else {
-            write_row(rows as! usize, index, row("", "", 0, 0));
+            write_row(rows as~ usize, index, row("", "", 0, 0));
         }
         index = index + 1;
     }
-    develop_stage_manifest.write_padded(variant as! usize, 0, label, variant_label_bytes);
+    develop_stage_manifest.write_padded(variant as~ usize, 0, label, variant_label_bytes);
     unchecked {
-        *(row_count as! *u32) = entries.len() as u32;
-        *(contract_version as! *u32) = provenance_contract_version as u32;
+        *(row_count as~ *u32) = entries.len() as u32;
+        *(contract_version as~ *u32) = provenance_contract_version as u32;
     }
     return provenance_ok as i32;
 }
@@ -296,16 +296,16 @@ fn describe_diagnostic_contrast_provenance(
     var index: usize = 0;
     while index < max_provenance_rows {
         if index < entries.len() {
-            write_row(rows as! usize, index, entries[index]);
+            write_row(rows as~ usize, index, entries[index]);
         } else {
-            write_row(rows as! usize, index, row("", "", 0, 0));
+            write_row(rows as~ usize, index, row("", "", 0, 0));
         }
         index = index + 1;
     }
-    develop_stage_manifest.write_padded(variant as! usize, 0, label, variant_label_bytes);
+    develop_stage_manifest.write_padded(variant as~ usize, 0, label, variant_label_bytes);
     unchecked {
-        *(row_count as! *u32) = entries.len() as u32;
-        *(contract_version as! *u32) = 2;
+        *(row_count as~ *u32) = entries.len() as u32;
+        *(contract_version as~ *u32) = 2;
     }
     return provenance_ok as i32;
 }

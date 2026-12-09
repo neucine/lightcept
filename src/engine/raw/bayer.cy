@@ -15,7 +15,7 @@ pub fn valid_pattern(cfa: [4]u32): bool {
 
 fn normalized_sample(input: *const f32, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 4) as! *const f32) as f64;
+        return *(((input as~ usize) + index * 4) as~ *const f32) as f64;
     }
 }
 
@@ -224,8 +224,8 @@ pub fn normalized_ha_pixel(input: *const f32, width: usize, height: usize, cfa: 
 
 fn write_sample(output: *f64, index: usize, value: f64): void {
     unchecked {
-        const address = (output as! usize) + index * 8;
-        *(address as! *f64) = value as f64;
+        const address = (output as~ usize) + index * 8;
+        *(address as~ *f64) = value as f64;
     }
 }
 
@@ -242,7 +242,7 @@ fn demosaic_normalized_bayer(input: *const f32, input_len: usize, width: usize, 
     var phase: usize = 0;
     while phase < 4 {
         unchecked {
-            cfa[phase] = *(((cfa_input as! usize) + phase * 4) as! *const u32) as u32;
+            cfa[phase] = *(((cfa_input as~ usize) + phase * 4) as~ *const u32) as u32;
         }
         phase = phase + 1;
     }
@@ -253,7 +253,7 @@ fn demosaic_normalized_bayer(input: *const f32, input_len: usize, width: usize, 
     while index < w * h {
         var bits: u32 = 0;
         unchecked {
-            bits = *(((input as! usize) + index * 4) as! *const u32) as u32;
+            bits = *(((input as~ usize) + index * 4) as~ *const u32) as u32;
         }
         if (bits & 0x7f800000) == 0x7f800000 {
             return 1;
@@ -303,7 +303,7 @@ fn demosaic_normalized_bayer_rows_bounded(input: *const f32, input_len: usize, w
     var phase: usize = 0;
     while phase < 4 {
         unchecked {
-            cfa[phase] = *(((cfa_input as! usize) + phase * 4) as! *const u32) as u32;
+            cfa[phase] = *(((cfa_input as~ usize) + phase * 4) as~ *const u32) as u32;
         }
         phase = phase + 1;
     }
@@ -357,9 +357,9 @@ pub fn demosaic_rows_f32(normalized: []const f32, width: usize,
         return 4;
     }
     const channels = rows * width * 3;
-    const status = demosaic_normalized_bayer_rows_camera(normalized.ptr as! *const f32,
-        normalized.len(), width, height, cfa[0..].ptr as! *const u32, 4,
-        row, rows, band.ptr as! *f64, channels, 1
+    const status = demosaic_normalized_bayer_rows_camera(normalized.ptr as~ *const f32,
+        normalized.len(), width, height, cfa[0..].ptr as~ *const u32, 4,
+        row, rows, band.ptr as~ *f64, channels, 1
     );
     if status != 0 {
         return status;

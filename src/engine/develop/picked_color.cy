@@ -209,9 +209,9 @@ pub fn mask_rgba(input: *const f64, input_len: usize, source_width: usize,
             var green: f64 = 0.0;
             var blue: f64 = 0.0;
             unchecked {
-                red = *(((input as! usize) + offset * 8) as! *const f64);
-                green = *(((input as! usize) + (offset + 1) * 8) as! *const f64);
-                blue = *(((input as! usize) + (offset + 2) * 8) as! *const f64);
+                red = *(((input as~ usize) + offset * 8) as~ *const f64);
+                green = *(((input as~ usize) + (offset + 1) * 8) as~ *const f64);
+                blue = *(((input as~ usize) + (offset + 2) * 8) as~ *const f64);
             }
             if not (red >= -128.0 and red <= 128.0 and green >= -128.0 and
                 green <= 128.0 and blue >= -128.0 and blue <= 128.0
@@ -222,10 +222,10 @@ pub fn mask_rgba(input: *const f64, input_len: usize, source_width: usize,
             const alpha = (185.0 * (1.0 - influence) + 0.5) as u8;
             const output_offset = (y * mask_width + x) * 4;
             unchecked {
-                *(((output as! usize) + output_offset) as! *u8) = 0;
-                *(((output as! usize) + output_offset + 1) as! *u8) = 0;
-                *(((output as! usize) + output_offset + 2) as! *u8) = 0;
-                *(((output as! usize) + output_offset + 3) as! *u8) = alpha;
+                *(((output as~ usize) + output_offset) as~ *u8) = 0;
+                *(((output as~ usize) + output_offset + 1) as~ *u8) = 0;
+                *(((output as~ usize) + output_offset + 2) as~ *u8) = 0;
+                *(((output as~ usize) + output_offset + 3) as~ *u8) = alpha;
             }
             x = x + 1;
         }

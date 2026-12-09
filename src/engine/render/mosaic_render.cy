@@ -12,25 +12,25 @@ import .engine.render.render;
 
 fn read_word(input: *const u32, index: usize): u32 {
     unchecked {
-        return *(((input as! usize) + index * 4) as! *const u32) as u32;
+        return *(((input as~ usize) + index * 4) as~ *const u32) as u32;
     }
 }
 
 fn read_double(input: *const f64, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 8) as! *const f64) as f64;
+        return *(((input as~ usize) + index * 8) as~ *const f64) as f64;
     }
 }
 
 fn write_double(output: *u8, index: usize, value: f64): void {
     unchecked {
-        *(((output as! usize) + index * 8) as! *f64) = value;
+        *(((output as~ usize) + index * 8) as~ *f64) = value;
     }
 }
 
 fn write_float(output: *f32, index: usize, value: f32): void {
     unchecked {
-        *(((output as! usize) + index * 4) as! *f32) = value as f32;
+        *(((output as~ usize) + index * 4) as~ *f32) = value as f32;
     }
 }
 
@@ -183,7 +183,7 @@ pub fn prepare_oriented_working_preview_highlight(normalized: []const f32, sourc
         visual_width = source_height;
         visual_height = source_width;
     }
-    return render_normalized_bayer(normalized.ptr as! *const f32, normalized.len(), source_width, source_height, cfa[0..].ptr as! *const u32, 4, matrix[0..].ptr as! *const f64, 9, output.ptr as! *u8, output.len(), width, height, 0.0, 0.0, Demosaic.malvar_he_cutler as u32, OutputDepth.working_f64 as u32, orientation, 0, 0, visual_width, visual_height, cancelled, context, highlight_version, neutral[0..].ptr as! *const f64, 3);
+    return render_normalized_bayer(normalized.ptr as~ *const f32, normalized.len(), source_width, source_height, cfa[0..].ptr as~ *const u32, 4, matrix[0..].ptr as~ *const f64, 9, output.ptr as~ *u8, output.len(), width, height, 0.0, 0.0, Demosaic.malvar_he_cutler as u32, OutputDepth.working_f64 as u32, orientation, 0, 0, visual_width, visual_height, cancelled, context, highlight_version, neutral[0..].ptr as~ *const f64, 3);
 }
 
 pub fn prepare_oriented_working_preview(normalized: []const f32, source_width: usize, source_height: usize, cfa: [4]u32, matrix: [9]f64, output: []f64, width: usize, height: usize, orientation: u32, cancelled: fn (usize): bool, context: usize): i32 {
@@ -205,14 +205,14 @@ pub fn prepare_oriented_working_region_highlight(normalized: []const f32,
     width: usize, height: usize, highlight_version: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_normalized_bayer(normalized.ptr as! *const f32,
+    return render_normalized_bayer(normalized.ptr as~ *const f32,
         normalized.len(), source_width, source_height,
-        cfa[0..].ptr as! *const u32, 4,
-        matrix[0..].ptr as! *const f64, 9,
-        output.ptr as! *u8, output.len(), width, height, 0.0, 0.0,
+        cfa[0..].ptr as~ *const u32, 4,
+        matrix[0..].ptr as~ *const f64, 9,
+        output.ptr as~ *u8, output.len(), width, height, 0.0, 0.0,
         Demosaic.malvar_he_cutler as u32, OutputDepth.working_f64 as u32,
         orientation, left, top, region_width, region_height,
-        cancelled, context, highlight_version, neutral[0..].ptr as! *const f64, 3
+        cancelled, context, highlight_version, neutral[0..].ptr as~ *const f64, 3
     );
 }
 
@@ -233,19 +233,19 @@ pub fn prepare_oriented_working_region(normalized: []const f32,
 
 // Version 2 keeps the original bilinear output stable for existing callers.
 fn render_normalized_bayer_preview(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u8, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64): i32 {
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, 1, 8, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, 1, 8, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 // Version 3 chooses the explicit demosaic version: 1 bilinear, 2 MHC 5x5,
 // 3 Hamilton-Adams directional reconstruction.
 fn render_normalized_bayer_preview_v3(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u8, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64, demosaic_version: u32): i32 {
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 // Version 4 keeps the same color and exposure path for 16-bit encoded sRGB.
 // The output length is a count of RGB16 samples, not bytes.
 fn render_normalized_bayer_rgb16(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u16, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64, demosaic_version: u32): i32 {
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, 1, 0, 0, source_width as usize, source_height as usize, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 // Versions 5 and 6 map visual coordinates back to the sensor raster before
@@ -258,7 +258,7 @@ fn render_oriented_bayer_preview(input: *const f32, input_len: usize, source_wid
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, 0, 0, visual_width, visual_height, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, 0, 0, visual_width, visual_height, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 fn render_oriented_bayer_rgb16(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u16, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64, demosaic_version: u32, orientation: u32): i32 {
@@ -268,13 +268,13 @@ fn render_oriented_bayer_rgb16(input: *const f32, input_len: usize, source_width
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 // Version 7 renders a 1:1 viewport in visual coordinates without changing the
 // shared camera-to-working, exposure, or output-color sequence.
 fn render_oriented_bayer_viewport(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u8, output_len: usize, view_left: usize, view_top: usize, view_width: usize, view_height: usize, default_exposure_ev: f64, user_exposure_ev: f64, demosaic_version: u32, orientation: u32): i32 {
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, view_width, view_height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, view_left as usize, view_top as usize, view_width as usize, view_height as usize, never_poll, 0, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, view_width, view_height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, view_left as usize, view_top as usize, view_width as usize, view_height as usize, never_poll, 0, 0, 0 as~ *const f64, 0);
 }
 
 // Diagnostic 1:1 camera-to-working boundary. Coordinates are in the oriented
@@ -356,11 +356,11 @@ pub fn render_oriented_rgba8(normalized: []const f32, source_width: usize,
     user_exposure_ev: f64, demosaic_version: u32, orientation: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_oriented_bayer_preview_v8(normalized.ptr as! *const f32,
+    return render_oriented_bayer_preview_v8(normalized.ptr as~ *const f32,
         normalized.len() as usize, source_width as usize, source_height as usize,
-        cfa[0..].ptr as! *const u32, 4,
-        matrix[0..].ptr as! *const f64, 9,
-        output.ptr as! *u8, output.len() as usize,
+        cfa[0..].ptr as~ *const u32, 4,
+        matrix[0..].ptr as~ *const f64, 9,
+        output.ptr as~ *u8, output.len() as usize,
         width as usize, height as usize,
         default_exposure_ev as f64, user_exposure_ev as f64,
         demosaic_version as u32, orientation as u32, cancelled, context
@@ -373,11 +373,11 @@ pub fn render_oriented_rgb16(normalized: []const f32, source_width: usize,
     user_exposure_ev: f64, demosaic_version: u32, orientation: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_oriented_bayer_rgb16_v8(normalized.ptr as! *const f32,
+    return render_oriented_bayer_rgb16_v8(normalized.ptr as~ *const f32,
         normalized.len() as usize, source_width as usize, source_height as usize,
-        cfa[0..].ptr as! *const u32, 4,
-        matrix[0..].ptr as! *const f64, 9,
-        output.ptr as! *u16, output.len() as usize,
+        cfa[0..].ptr as~ *const u32, 4,
+        matrix[0..].ptr as~ *const f64, 9,
+        output.ptr as~ *u16, output.len() as usize,
         width as usize, height as usize,
         default_exposure_ev as f64, user_exposure_ev as f64,
         demosaic_version as u32, orientation as u32, cancelled, context
@@ -392,12 +392,12 @@ pub fn render_oriented_rgba8_highlight(normalized: []const f32, source_width: us
     user_exposure_ev: f64, orientation: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_oriented_bayer_preview_highlight_v12(normalized.ptr as! *const f32,
+    return render_oriented_bayer_preview_highlight_v12(normalized.ptr as~ *const f32,
         normalized.len() as usize, source_width as usize, source_height as usize,
-        cfa[0..].ptr as! *const u32, 4,
-        matrix[0..].ptr as! *const f64, 9,
-        neutral[0..].ptr as! *const f64, 3,
-        output.ptr as! *u8, output.len() as usize,
+        cfa[0..].ptr as~ *const u32, 4,
+        matrix[0..].ptr as~ *const f64, 9,
+        neutral[0..].ptr as~ *const f64, 3,
+        output.ptr as~ *u8, output.len() as usize,
         width as usize, height as usize,
         default_exposure_ev as f64, user_exposure_ev as f64,
         Demosaic.malvar_he_cutler as u32, orientation as u32,
@@ -411,12 +411,12 @@ pub fn render_oriented_rgb16_highlight(normalized: []const f32, source_width: us
     user_exposure_ev: f64, orientation: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_oriented_bayer_rgb16_highlight_v12(normalized.ptr as! *const f32,
+    return render_oriented_bayer_rgb16_highlight_v12(normalized.ptr as~ *const f32,
         normalized.len() as usize, source_width as usize, source_height as usize,
-        cfa[0..].ptr as! *const u32, 4,
-        matrix[0..].ptr as! *const f64, 9,
-        neutral[0..].ptr as! *const f64, 3,
-        output.ptr as! *u16, output.len() as usize,
+        cfa[0..].ptr as~ *const u32, 4,
+        matrix[0..].ptr as~ *const f64, 9,
+        neutral[0..].ptr as~ *const f64, 3,
+        output.ptr as~ *u16, output.len() as usize,
         width as usize, height as usize,
         default_exposure_ev as f64, user_exposure_ev as f64,
         Demosaic.malvar_he_cutler as u32, orientation as u32,
@@ -433,7 +433,7 @@ pub fn render_oriented_bayer_preview_v8(input: *const f32, input_len: usize, sou
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgba8 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 0, 0 as~ *const f64, 0);
 }
 
 pub fn render_oriented_bayer_rgb16_v8(input: *const f32, input_len: usize, source_width: usize, source_height: usize, cfa_input: *const u32, cfa_len: usize, matrix_input: *const f64, matrix_len: usize, output: *u16, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64, demosaic_version: u32, orientation: u32, cancelled: fn (usize): bool, context: usize): i32 {
@@ -443,7 +443,7 @@ pub fn render_oriented_bayer_rgb16_v8(input: *const f32, input_len: usize, sourc
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 0, 0 as! *const f64, 0);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 0, 0 as~ *const f64, 0);
 }
 
 // Version 9 is an opt-in neutral-ratio highlight experiment. The caller supplies
@@ -465,7 +465,7 @@ fn render_oriented_bayer_rgb16_highlight_v9(input: *const f32, input_len: usize,
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 1, neutral_input, neutral_len);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 1, neutral_input, neutral_len);
 }
 
 // Version 11 adds a fully-clipped neutral fallback to the v9 rule.
@@ -487,7 +487,7 @@ fn render_oriented_bayer_rgb16_highlight_v11(input: *const f32, input_len: usize
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 2, neutral_input, neutral_len);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 2, neutral_input, neutral_len);
 }
 
 // Version 12 adds a two-channel neutral fallback to the earlier rule.
@@ -509,5 +509,5 @@ fn render_oriented_bayer_rgb16_highlight_v12(input: *const f32, input_len: usize
         visual_width = source_height as usize;
         visual_height = source_width as usize;
     }
-    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 3, neutral_input, neutral_len);
+    return render_normalized_bayer(input, input_len, source_width, source_height, cfa_input, cfa_len, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, demosaic_version as u32, OutputDepth.rgb16 as u32, orientation as u32, 0, 0, visual_width, visual_height, cancelled, context, 3, neutral_input, neutral_len);
 }

@@ -10,18 +10,18 @@ import .engine.render.render;
 
 fn read_float(input: *const f32, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 4) as! *const f32) as f64;
+        return *(((input as~ usize) + index * 4) as~ *const f32) as f64;
     }
 }
 fn read_double(input: *const f64, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 8) as! *const f64) as f64;
+        return *(((input as~ usize) + index * 8) as~ *const f64) as f64;
     }
 }
 
 fn write_double(output: *f64, index: usize, value: f64): void {
     unchecked {
-        *(((output as! usize) + index * 8) as! *f64) = value;
+        *(((output as~ usize) + index * 8) as~ *f64) = value;
     }
 }
 
@@ -140,10 +140,10 @@ pub fn render_rgba8_with_contrast(camera: []const f32, source_width: usize,
     user_exposure_ev: f64, contrast_slope: f64, orientation: u32,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    return render_preview_with_contrast(camera.ptr as! *const f32,
+    return render_preview_with_contrast(camera.ptr as~ *const f32,
         camera.len() as usize, source_width as usize, source_height as usize,
-        matrix[0..].ptr as! *const f64, 9,
-        output.ptr as! *u8, output.len() as usize,
+        matrix[0..].ptr as~ *const f64, 9,
+        output.ptr as~ *u8, output.len() as usize,
         width as usize, height as usize,
         default_exposure_ev as f64, user_exposure_ev as f64,
         contrast_slope as f64, orientation as u32, cancelled, context
@@ -155,7 +155,7 @@ pub fn render_preview_with_contrast(input: *const f32, input_len: usize, source_
 }
 
 fn render_rgb16(input: *const f32, input_len: usize, source_width: usize, source_height: usize, matrix_input: *const f64, matrix_len: usize, output: *u16, output_len: usize, width: usize, height: usize, default_exposure_ev: f64, user_exposure_ev: f64, orientation: u32, cancelled: fn (usize): bool, context: usize): i32 {
-    return render_camera_rgb(input, input_len, source_width, source_height, matrix_input, matrix_len, output as! *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, 1.0, orientation, 16, cancelled, context);
+    return render_camera_rgb(input, input_len, source_width, source_height, matrix_input, matrix_len, output as~ *u8, output_len, width, height, default_exposure_ev, user_exposure_ev, 1.0, orientation, 16, cancelled, context);
 }
 
 // A preview-sized scene-linear Rec.2020/D65 f64 boundary. This repeats

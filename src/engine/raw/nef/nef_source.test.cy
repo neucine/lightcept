@@ -164,7 +164,7 @@ fn packed_fixture(): [512]u8 {
 
 test "Z8 NEF storage probe identifies bounded single-strip Bayer data" {
     const source = fixture();
-    const storage = nef_source.inspect(source[0..].ptr as! *const u8, 240);
+    const storage = nef_source.inspect(source[0..].ptr as~ *const u8, 240);
     assert(storage.status == 0);
     assert(storage.width == 4 and storage.height == 2 and storage.orientation == 6);
     assert(storage.strip_offset == 224 and storage.strip_bytes == 6 and storage.cfa == 0x02010100);
@@ -173,14 +173,14 @@ test "Z8 NEF storage probe identifies bounded single-strip Bayer data" {
 test "Z8 NEF storage probe rejects changed variant and out-of-range strip" {
     var source = fixture();
     put16(source[0..], 118 + 8, 1);
-    assert(nef_source.inspect(source[0..].ptr as! *const u8, 240).status == 2);
+    assert(nef_source.inspect(source[0..].ptr as~ *const u8, 240).status == 2);
     source = fixture();
     put32(source[0..], 166 + 8, 40);
-    assert(nef_source.inspect(source[0..].ptr as! *const u8, 240).status == 1);
+    assert(nef_source.inspect(source[0..].ptr as~ *const u8, 240).status == 1);
     source = fixture();
     source[64] = 88;
-    assert(nef_source.inspect(source[0..].ptr as! *const u8, 240).status == 6);
-    assert(nef_source.inspect(0 as! *const u8, 240).status == 1);
+    assert(nef_source.inspect(source[0..].ptr as~ *const u8, 240).status == 6);
+    assert(nef_source.inspect(0 as~ *const u8, 240).status == 1);
 }
 
 test "Z8 NEF source inspection binds storage and maker note bounds" {
@@ -322,7 +322,7 @@ test "Z8 NEF headless export produces profiled RGB16 TIFF bytes" {
         rgb16[0..], icc[..], output[0..], 0.0,
         no_cancel, 0
     ) == 0);
-    const bytes = output[0..].ptr as! *const u8;
+    const bytes = output[0..].ptr as~ *const u8;
     assert(tiff.u16le(bytes, 2) == 42 and tiff.u32le(bytes, 4) == 8);
     assert(tiff.u32le(bytes, 10 + 0 * 12 + 8) == 2);
     assert(tiff.u32le(bytes, 10 + 1 * 12 + 8) == 2);
@@ -383,5 +383,5 @@ test "Z8 NEF developed TIFF applies the saved Detail controls" {
         channel = channel + 1;
     }
     assert(changed);
-    assert(tiff.u16le(output[0..].ptr as! *const u8, 3188) == rgb16[0]);
+    assert(tiff.u16le(output[0..].ptr as~ *const u8, 3188) == rgb16[0]);
 }

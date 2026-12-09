@@ -16,8 +16,8 @@ fn packed_sample(input: *const u8, index: usize): u16 {
 
 fn put(output: *u16, index: usize, value: u16): void {
     unchecked {
-        const address = (output as! usize) + index * 2;
-        *(address as! *u16) = value;
+        const address = (output as~ usize) + index * 2;
+        *(address as~ *u16) = value;
     }
 }
 
@@ -35,7 +35,7 @@ pub fn decode(
     if output_len != w * h {
         return 4;
     }
-    if (input as! usize) == 0 or (output as! usize) == 0 {
+    if (input as~ usize) == 0 or (output as~ usize) == 0 {
         return 4;
     }
     const unpadded_row_bytes = (w * 14 + 7) / 8;
@@ -48,11 +48,11 @@ pub fn decode(
         if cancelled(context) {
             return 7;
         }
-        const row_input = (input as! usize) + row * row_bytes;
+        const row_input = (input as~ usize) + row * row_bytes;
         var column: usize = 0;
         while column < w {
             put(output, row * w + column,
-                packed_sample(row_input as! *const u8, column)
+                packed_sample(row_input as~ *const u8, column)
             );
             column = column + 1;
         }

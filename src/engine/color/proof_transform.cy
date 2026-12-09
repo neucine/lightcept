@@ -48,7 +48,7 @@ fn u32le(bytes: []const u8, offset: usize): u32 {
 
 fn node_value(bytes: []const u8, node: usize, channel: usize): f64 {
     const bits = u32le(bytes, 48 + (node * 3 + channel) * 4);
-    return (bits as! f32) as f64;
+    return (bits as~ f32) as f64;
 }
 
 fn same_digest(actual: [32]u8, expected: []const u8): bool {

@@ -16,7 +16,7 @@ pub fn open_camera_dng(path: *const u8): i32 {
 
 // @neiv-callback
 pub fn dng_info(input: native_buffer.ReadBuffer, width: *u32, height: *u32): i32 {
-    if (width as! usize) == 0 or (height as! usize) == 0 or input.length < 8 or input.length > dng_preview_buffer.source_byte_limit() {
+    if (width as~ usize) == 0 or (height as~ usize) == 0 or input.length < 8 or input.length > dng_preview_buffer.source_byte_limit() {
         return 1;
     }
     const info = dng_preview_buffer.probe_raw(input.pointer, input.length);

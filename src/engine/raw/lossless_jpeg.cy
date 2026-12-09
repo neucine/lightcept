@@ -97,15 +97,15 @@ fn difference(bits: &Bits, category: i32): i32 {
 
 fn sample(output: *const u16, index: usize): i32 {
     unchecked {
-        const address = (output as! usize) + index * 2;
-        return *(address as! *const u16) as i32;
+        const address = (output as~ usize) + index * 2;
+        return *(address as~ *const u16) as i32;
     }
 }
 
 fn put_sample(output: *u16, index: usize, value: i32): void {
     unchecked {
-        const address = (output as! usize) + index * 2;
-        *(address as! *u16) = value as u16;
+        const address = (output as~ usize) + index * 2;
+        *(address as~ *u16) = value as u16;
     }
 }
 

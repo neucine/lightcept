@@ -31,7 +31,7 @@ pub fn inspect(source: []const u8, max_pixels: usize): DngMosaicSize {
     if source.len() < 8 or source.len() > 512 * 1024 * 1024 {
         return result;
     }
-    const storage = dng_source.inspect_storage(source.ptr as! *const u8, source.len());
+    const storage = dng_source.inspect_storage(source.ptr as~ *const u8, source.len());
     if storage.status != 0 {
         result.status = storage.status;
         return result;
@@ -44,7 +44,7 @@ pub fn inspect(source: []const u8, max_pixels: usize): DngMosaicSize {
         result.status = 3;
         return result;
     }
-    const geometry = dng_sensor_geometry.inspect(source.ptr as! *const u8, source.len());
+    const geometry = dng_sensor_geometry.inspect(source.ptr as~ *const u8, source.len());
     if geometry.status != 0 {
         result.status = geometry.status;
         return result;
@@ -81,29 +81,29 @@ pub fn decode_normalized(source: []const u8, samples: []u16, normalized: []f32,
     if normalization_version != 2 and normalization_version != 3 {
         return camera_mosaic.failed(4);
     }
-    const source_ptr = source.ptr as! *const u8;
+    const source_ptr = source.ptr as~ *const u8;
     var geometry: [16]u32 = [0] ** 16;
     var profile: [23]f64 = [0.0] ** 23;
     var matrix: [13]f64 = [0.0] ** 13;
     var exposure: [3]f64 = [0.0] ** 3;
     var orientation: [1]u32 = [0];
-    var status = dng_sensor_geometry.probe(source_ptr, source.len() as usize, geometry[0..].ptr as! *u32, 16);
+    var status = dng_sensor_geometry.probe(source_ptr, source.len() as usize, geometry[0..].ptr as~ *u32, 16);
     if status != 0 {
         return camera_mosaic.failed(status);
     }
-    status = dng_profile.probe_color_matrices(source_ptr, source.len() as usize, profile[0..].ptr as! *f64, 23);
+    status = dng_profile.probe_color_matrices(source_ptr, source.len() as usize, profile[0..].ptr as~ *f64, 23);
     if status != 0 {
         return camera_mosaic.failed(status);
     }
-    status = dng_color_matrix.derive(profile[0..].ptr as! *const f64, 23, matrix[0..].ptr as! *f64, 13);
+    status = dng_color_matrix.derive(profile[0..].ptr as~ *const f64, 23, matrix[0..].ptr as~ *f64, 13);
     if status != 0 {
         return camera_mosaic.failed(status);
     }
-    status = dng_exposure.probe(source_ptr, source.len() as usize, exposure[0..].ptr as! *f64, 3);
+    status = dng_exposure.probe(source_ptr, source.len() as usize, exposure[0..].ptr as~ *f64, 3);
     if status != 0 {
         return camera_mosaic.failed(status);
     }
-    status = dng_orientation.probe(source_ptr, source.len() as usize, orientation[0..].ptr as! *u32, 1);
+    status = dng_orientation.probe(source_ptr, source.len() as usize, orientation[0..].ptr as~ *u32, 1);
     if status != 0 {
         return camera_mosaic.failed(status);
     }
@@ -115,9 +115,9 @@ pub fn decode_normalized(source: []const u8, samples: []u16, normalized: []f32,
         return camera_mosaic.failed(status);
     }
     if normalization_version == 2 {
-        status = dng_sensor_geometry.normalize_v2(source_ptr, source.len() as usize, samples.ptr as! *const u16, samples.len() as usize, normalized.ptr as! *f32, normalized.len() as usize, cancelled, context);
+        status = dng_sensor_geometry.normalize_v2(source_ptr, source.len() as usize, samples.ptr as~ *const u16, samples.len() as usize, normalized.ptr as~ *f32, normalized.len() as usize, cancelled, context);
     } else {
-        status = dng_sensor_geometry.normalize_v3(source_ptr, source.len() as usize, samples.ptr as! *const u16, samples.len() as usize, normalized.ptr as! *f32, normalized.len() as usize, cancelled, context);
+        status = dng_sensor_geometry.normalize_v3(source_ptr, source.len() as usize, samples.ptr as~ *const u16, samples.len() as usize, normalized.ptr as~ *f32, normalized.len() as usize, cancelled, context);
     }
     if status != 0 {
         return camera_mosaic.failed(status);

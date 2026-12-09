@@ -6,6 +6,6 @@ pub fn has_range(length: usize, offset: usize, count: usize): bool {
 // Caller checks the source range before reading.
 pub fn byte(input: *const u8, offset: usize): u8 {
     unchecked {
-        return *(((input as! usize) + offset) as! *const u8);
+        return *(((input as~ usize) + offset) as~ *const u8);
     }
 }

@@ -284,7 +284,7 @@ pub fn inspect(input: *const u8, length: usize): SensorGeometry {
 
 fn write_u32(output: *u32, index: usize, value: u32): void {
     unchecked {
-        *((((output as! usize) + index * 4) as! *u32)) = value as u32;
+        *((((output as~ usize) + index * 4) as~ *u32)) = value as u32;
     }
 }
 
@@ -321,13 +321,13 @@ pub fn probe(input: *const u8, length: usize, output: *u32, output_len: usize): 
 
 fn raw_sample(samples: *const u16, index: usize): u32 {
     unchecked {
-        return *(((samples as! usize) + index * 2) as! *const u16) as u32;
+        return *(((samples as~ usize) + index * 2) as~ *const u16) as u32;
     }
 }
 
 fn write_normalized(output: *f32, index: usize, value: f32): void {
     unchecked {
-        *(((output as! usize) + index * 4) as! *f32) = value as f32;
+        *(((output as~ usize) + index * 4) as~ *f32) = value as f32;
     }
 }
 

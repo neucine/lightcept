@@ -8,8 +8,8 @@ pub fn has_range(length: usize, offset: usize, count: usize): bool {
 
 pub fn byte(input: *const u8, offset: usize): u8 {
     unchecked {
-        const address = (input as! usize) + offset;
-        return *(address as! *const u8);
+        const address = (input as~ usize) + offset;
+        return *(address as~ *const u8);
     }
 }
 

@@ -50,8 +50,8 @@ pub fn pixel(input: *const u8, info: dng_source.DngInfo, row: usize, column: usi
 
 fn write_sample(output: *f64, index: usize, value: f64): void {
     unchecked {
-        const address = (output as! usize) + index * 8;
-        *(address as! *f64) = value as f64;
+        const address = (output as~ usize) + index * 8;
+        *(address as~ *f64) = value as f64;
     }
 }
 

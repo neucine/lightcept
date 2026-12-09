@@ -43,27 +43,27 @@ const largest_finite_bits: u32 = 2139095039; // approximately 3.402823e+38
 
 fn read_f32(p: *const f32, i: usize): f32 {
     unchecked {
-        return *(((p as! usize) + i * 4) as! *const f32) as f32;
+        return *(((p as~ usize) + i * 4) as~ *const f32) as f32;
     }
 }
 fn write_f32(p: *f32, i: usize, value: f32): void {
     unchecked {
-        *(((p as! usize) + i * 4) as! *f32) = value as f32;
+        *(((p as~ usize) + i * 4) as~ *f32) = value as f32;
     }
 }
 fn read_u8(p: *const u8, i: usize): u32 {
     unchecked {
-        return *(((p as! usize) + i) as! *const u8) as u32;
+        return *(((p as~ usize) + i) as~ *const u8) as u32;
     }
 }
 fn write_u8(p: *u8, i: usize, value: u32): void {
     unchecked {
-        *(((p as! usize) + i) as! *u8) = value as u8;
+        *(((p as~ usize) + i) as~ *u8) = value as u8;
     }
 }
 fn read_usize(p: *const usize, i: usize): usize {
     unchecked {
-        return *(((p as! usize) + i * 8) as! *const usize) as usize;
+        return *(((p as~ usize) + i * 8) as~ *const usize) as usize;
     }
 }
 // Decimal f64-to-f32 casts are exactness-checked by this Cyna toolchain.
@@ -72,7 +72,7 @@ fn read_usize(p: *const usize, i: usize): usize {
 // 1053609165 = 0.4, and 1065353216 = 1.0 (IEEE-754 binary32).
 fn bits_value(bits: u32): f32 {
     unchecked {
-        return bits as! f32;
+        return bits as~ f32;
     }
 }
 fn min(a: f32, b: f32): f32 {

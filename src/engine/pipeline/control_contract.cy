@@ -303,7 +303,7 @@ fn name_is_named(name: *const u8, name_len: usize, candidate: string): bool {
     while index < name_len {
         var byte: u32 = 0;
         unchecked {
-            byte = *(((name as! usize) + index) as! *const u8) as u32;
+            byte = *(((name as~ usize) + index) as~ *const u8) as u32;
         }
         if byte != bytes[index] as u32 {
             return false;
@@ -431,7 +431,7 @@ fn write_padded(base: usize, offset: usize, text: string, width: usize): void {
             byte = bytes[position];
         }
         unchecked {
-            *((base + offset + position) as! *u8) = byte as u8;
+            *((base + offset + position) as~ *u8) = byte as u8;
         }
         position = position + 1;
     }
@@ -439,13 +439,13 @@ fn write_padded(base: usize, offset: usize, text: string, width: usize): void {
 
 fn write_number(base: usize, offset: usize, value: u32): void {
     unchecked {
-        *((base + offset) as! *u32) = value as u32;
+        *((base + offset) as~ *u32) = value as u32;
     }
 }
 
 fn write_double(base: usize, offset: usize, value: f64): void {
     unchecked {
-        *((base + offset) as! *f64) = value as f64;
+        *((base + offset) as~ *f64) = value as f64;
     }
 }
 
@@ -499,7 +499,7 @@ fn write_descriptor(base: usize, index: usize, entry: ControlContractEntry): voi
     var trailing: usize = 240;
     while trailing < control_descriptor_bytes {
         unchecked {
-            *((slot + trailing) as! *u8) = 0;
+            *((slot + trailing) as~ *u8) = 0;
         }
         trailing = trailing + 1;
     }
@@ -539,9 +539,9 @@ fn describe_control_contract(
     var index: usize = 0;
     while index < max_declared_controls {
         if index < rows.len() {
-            write_descriptor(controls as! usize, index, rows[index]);
+            write_descriptor(controls as~ usize, index, rows[index]);
         } else {
-            write_descriptor(controls as! usize, index, placeholder_contract()[0]);
+            write_descriptor(controls as~ usize, index, placeholder_contract()[0]);
         }
         index = index + 1;
     }
@@ -553,19 +553,19 @@ fn describe_control_contract(
     while revision_index < max_reproducible_revisions {
         if revision_index < revisions_to_write.len() {
             unchecked {
-                *(((revisions as! usize) + revision_index * 4) as! *u32) = revisions_to_write[revision_index] as u32;
+                *(((revisions as~ usize) + revision_index * 4) as~ *u32) = revisions_to_write[revision_index] as u32;
             }
         } else {
             unchecked {
-                *(((revisions as! usize) + revision_index * 4) as! *u32) = 0;
+                *(((revisions as~ usize) + revision_index * 4) as~ *u32) = 0;
             }
         }
         revision_index = revision_index + 1;
     }
     unchecked {
-        *(control_count as! *u32) = rows.len() as u32;
-        *(contract_version as! *u32) = control_contract_version as u32;
-        *(reproducible_count as! *u32) = revisions_to_write.len() as u32;
+        *(control_count as~ *u32) = rows.len() as u32;
+        *(contract_version as~ *u32) = control_contract_version as u32;
+        *(reproducible_count as~ *u32) = revisions_to_write.len() as u32;
     }
     return 0;
 }
@@ -728,7 +728,7 @@ fn describe_control_execution(
             bits = control_execution(rows[index].name, has_camera_matrix != 0, editable_white_balance != 0);
         }
         unchecked {
-            *(((controls as! usize) + index * 4) as! *u32) = bits as u32;
+            *(((controls as~ usize) + index * 4) as~ *u32) = bits as u32;
         }
         index = index + 1;
     }

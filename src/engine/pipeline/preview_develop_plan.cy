@@ -109,7 +109,7 @@ pub fn render_with_hsl(working: []const f64, scratch: []f64,
     if status != 0 {
         return status as i32;
     }
-    return render(scratch.ptr as! *const f64, scratch.len(), output.ptr,
+    return render(scratch.ptr as~ *const f64, scratch.len(), output.ptr,
         output.len(), width, height, baseline_exposure_ev, controls,
         cancelled, context
     );
@@ -129,7 +129,7 @@ pub fn render_rgb16_with_hsl(working: []const f64, scratch: []f64,
     if status != 0 {
         return status as i32;
     }
-    return render_rgb16(scratch.ptr as! *const f64, scratch.len(), output.ptr,
+    return render_rgb16(scratch.ptr as~ *const f64, scratch.len(), output.ptr,
         output.len(), width, height, baseline_exposure_ev, controls,
         cancelled, context
     );

@@ -102,13 +102,13 @@ fn wide_count_fits(current: u64, added: u64, limit: u64): bool {
 
 fn read_total(input: *u8, index: usize): u64 {
     unchecked {
-        return *(((input as! usize) + index * 8) as! *u64);
+        return *(((input as~ usize) + index * 8) as~ *u64);
     }
 }
 
 fn write_total(output: *u8, index: usize, value: u64): void {
     unchecked {
-        *(((output as! usize) + index * 8) as! *u64) = value;
+        *(((output as~ usize) + index * 8) as~ *u64) = value;
     }
 }
 
@@ -122,7 +122,7 @@ fn merge_working_luminance_histogram(tile: *const u32, tile_len: usize, aggregat
     var total: u64 = 0;
     var index: usize = 0;
     while index < 258 {
-        const added = read_count(tile as! *u32, index) as u32;
+        const added = read_count(tile as~ *u32, index) as u32;
         const current = read_total(aggregate, index);
         if not count_fits(current, added, max_pixels as u64) {
             return 2;
@@ -136,7 +136,7 @@ fn merge_working_luminance_histogram(tile: *const u32, tile_len: usize, aggregat
     }
     index = 0;
     while index < 258 {
-        const added = read_count(tile as! *u32, index) as u64;
+        const added = read_count(tile as~ *u32, index) as u64;
         write_total(aggregate, index, read_total(aggregate, index) + added);
         index = index + 1;
     }
@@ -145,19 +145,19 @@ fn merge_working_luminance_histogram(tile: *const u32, tile_len: usize, aggregat
 
 fn read_sample(input: *const f32, index: usize): f32 {
     unchecked {
-        return *(((input as! usize) + index * 4) as! *const f32);
+        return *(((input as~ usize) + index * 4) as~ *const f32);
     }
 }
 
 fn read_count(output: *u32, index: usize): u32 {
     unchecked {
-        return *(((output as! usize) + index * 4) as! *u32);
+        return *(((output as~ usize) + index * 4) as~ *u32);
     }
 }
 
 fn write_count(output: *u32, index: usize, value: u32): void {
     unchecked {
-        *(((output as! usize) + index * 4) as! *u32) = value;
+        *(((output as~ usize) + index * 4) as~ *u32) = value;
     }
 }
 

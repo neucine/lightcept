@@ -42,8 +42,8 @@ fn fixture(): [32]u8 {
 test "Nikon packed 14-bit decoder keeps LSB-first samples and row padding" {
     const bytes = fixture();
     var output: [8]u16 = [0] ** 8;
-    assert(nef_packed.decode(bytes[0..].ptr as! *const u8, 32, 4, 2,
-        output[0..].ptr as! *u16, 8, no_cancel, 0
+    assert(nef_packed.decode(bytes[0..].ptr as~ *const u8, 32, 4, 2,
+        output[0..].ptr as~ *u16, 8, no_cancel, 0
     ) == 0);
     assert(output[0] == 1 and output[1] == 2 and output[2] == 3 and output[3] == 4);
     assert(output[4] == 16383 and output[5] == 8192 and output[6] == 5461 and output[7] == 2730);
@@ -52,14 +52,14 @@ test "Nikon packed 14-bit decoder keeps LSB-first samples and row padding" {
 test "Nikon packed 14-bit decoder rejects malformed lengths and cancellation" {
     const bytes = fixture();
     var output: [8]u16 = [9] ** 8;
-    assert(nef_packed.decode(bytes[0..].ptr as! *const u8, 31, 4, 2,
-        output[0..].ptr as! *u16, 8, no_cancel, 0
+    assert(nef_packed.decode(bytes[0..].ptr as~ *const u8, 31, 4, 2,
+        output[0..].ptr as~ *u16, 8, no_cancel, 0
     ) == 1);
-    assert(nef_packed.decode(bytes[0..].ptr as! *const u8, 32, 4, 2,
-        output[0..].ptr as! *u16, 7, no_cancel, 0
+    assert(nef_packed.decode(bytes[0..].ptr as~ *const u8, 32, 4, 2,
+        output[0..].ptr as~ *u16, 7, no_cancel, 0
     ) == 4);
-    assert(nef_packed.decode(bytes[0..].ptr as! *const u8, 32, 4, 2,
-        output[0..].ptr as! *u16, 8, cancel, 0
+    assert(nef_packed.decode(bytes[0..].ptr as~ *const u8, 32, 4, 2,
+        output[0..].ptr as~ *u16, 8, cancel, 0
     ) == 7);
     assert(output[0] == 9 and output[7] == 9);
 }

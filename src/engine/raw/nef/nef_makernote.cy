@@ -89,7 +89,7 @@ pub fn parse(note: []const u8, stored_width: u32, stored_height: u32): NefMakerM
     }
     const base = 10;
     const length = note.len() - base;
-    const input = note[base..].ptr as! *const u8;
+    const input = note[base..].ptr as~ *const u8;
     const directory = tiff.u32le(input, 4) as usize;
     if not tiff.has_range(length, directory, 2) {
         return empty(1);

@@ -122,8 +122,8 @@ fn difference(bits: &Bits, size: i32): i32 {
 
 fn put(output: *u16, index: usize, value: u16): void {
     unchecked {
-        const address = (output as! usize) + index * 2;
-        *(address as! *u16) = value as u16;
+        const address = (output as~ usize) + index * 2;
+        *(address as~ *u16) = value as u16;
     }
 }
 
@@ -143,7 +143,7 @@ pub fn decode(
     if n != w * h {
         return 4;
     }
-    if (input as! usize) == 0 or (output as! usize) == 0 {
+    if (input as~ usize) == 0 or (output as~ usize) == 0 {
         return 4;
     }
     if (length as usize) < n / 4 {

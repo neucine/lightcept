@@ -293,12 +293,12 @@ fn derive_mode(input: *const f64, input_len: usize, output: *f64, output_len: us
 
 fn read_double(input: *const f64, index: usize): f64 {
     unchecked {
-        return *(((input as! usize) + index * 8) as! *const f64) as f64;
+        return *(((input as~ usize) + index * 8) as~ *const f64) as f64;
     }
 }
 
 fn write_double(output: *f64, index: usize, value: f64): void {
     unchecked {
-        *(((output as! usize) + index * 8) as! *f64) = value as f64;
+        *(((output as~ usize) + index * 8) as~ *f64) = value as f64;
     }
 }

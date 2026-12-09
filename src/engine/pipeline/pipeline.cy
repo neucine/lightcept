@@ -16,22 +16,22 @@ fn compile_working_srgb_contrast_plan(exposure_ev: f64, red_gain: f64, green_gai
         return 4;
     }
     unchecked {
-        *((parameters as! usize) as! *f64) = exposure_ev;
-        *(((parameters as! usize) + 8) as! *f64) = red_gain;
-        *(((parameters as! usize) + 16) as! *f64) = green_gain;
-        *(((parameters as! usize) + 24) as! *f64) = blue_gain;
-        *(((parameters as! usize) + 32) as! *f64) = slope;
-        *(((parameters as! usize) + 40) as! *f64) = chroma;
-        *((stages as! usize) as! *u32) = 1;
-        *(((stages as! usize) + 4) as! *u32) = 1;
-        *(((stages as! usize) + 8) as! *u32) = 2;
-        *(((stages as! usize) + 12) as! *u32) = 1;
-        *(((stages as! usize) + 16) as! *u32) = 5;
-        *(((stages as! usize) + 20) as! *u32) = 1;
-        *(((stages as! usize) + 24) as! *u32) = 3;
-        *(((stages as! usize) + 28) as! *u32) = 1;
-        *(((stages as! usize) + 32) as! *u32) = 4;
-        *(((stages as! usize) + 36) as! *u32) = 1;
+        *((parameters as~ usize) as~ *f64) = exposure_ev;
+        *(((parameters as~ usize) + 8) as~ *f64) = red_gain;
+        *(((parameters as~ usize) + 16) as~ *f64) = green_gain;
+        *(((parameters as~ usize) + 24) as~ *f64) = blue_gain;
+        *(((parameters as~ usize) + 32) as~ *f64) = slope;
+        *(((parameters as~ usize) + 40) as~ *f64) = chroma;
+        *((stages as~ usize) as~ *u32) = 1;
+        *(((stages as~ usize) + 4) as~ *u32) = 1;
+        *(((stages as~ usize) + 8) as~ *u32) = 2;
+        *(((stages as~ usize) + 12) as~ *u32) = 1;
+        *(((stages as~ usize) + 16) as~ *u32) = 5;
+        *(((stages as~ usize) + 20) as~ *u32) = 1;
+        *(((stages as~ usize) + 24) as~ *u32) = 3;
+        *(((stages as~ usize) + 28) as~ *u32) = 1;
+        *(((stages as~ usize) + 32) as~ *u32) = 4;
+        *(((stages as~ usize) + 36) as~ *u32) = 1;
     }
     return 0;
 }
@@ -69,7 +69,7 @@ fn resolve_working_exposure(default_ev: f64, user_ev: f64, output: *f64, output_
         return 4;
     }
     unchecked {
-        *(output as! *f64) = total;
+        *(output as~ *f64) = total;
     }
     return 0;
 }
@@ -86,19 +86,19 @@ fn compile_working_srgb_plan(exposure_ev: f64, red_gain: f64, green_gain: f64, b
         return 4;
     }
     unchecked {
-        *((parameters as! usize) as! *f64) = exposure_ev;
-        *(((parameters as! usize) + 8) as! *f64) = red_gain;
-        *(((parameters as! usize) + 16) as! *f64) = green_gain;
-        *(((parameters as! usize) + 24) as! *f64) = blue_gain;
-        *(((parameters as! usize) + 32) as! *f64) = chroma;
-        *((stages as! usize) as! *u32) = 1;
-        *(((stages as! usize) + 4) as! *u32) = 1;
-        *(((stages as! usize) + 8) as! *u32) = 2;
-        *(((stages as! usize) + 12) as! *u32) = 1;
-        *(((stages as! usize) + 16) as! *u32) = 3;
-        *(((stages as! usize) + 20) as! *u32) = 1;
-        *(((stages as! usize) + 24) as! *u32) = 4;
-        *(((stages as! usize) + 28) as! *u32) = 1;
+        *((parameters as~ usize) as~ *f64) = exposure_ev;
+        *(((parameters as~ usize) + 8) as~ *f64) = red_gain;
+        *(((parameters as~ usize) + 16) as~ *f64) = green_gain;
+        *(((parameters as~ usize) + 24) as~ *f64) = blue_gain;
+        *(((parameters as~ usize) + 32) as~ *f64) = chroma;
+        *((stages as~ usize) as~ *u32) = 1;
+        *(((stages as~ usize) + 4) as~ *u32) = 1;
+        *(((stages as~ usize) + 8) as~ *u32) = 2;
+        *(((stages as~ usize) + 12) as~ *u32) = 1;
+        *(((stages as~ usize) + 16) as~ *u32) = 3;
+        *(((stages as~ usize) + 20) as~ *u32) = 1;
+        *(((stages as~ usize) + 24) as~ *u32) = 4;
+        *(((stages as~ usize) + 28) as~ *u32) = 1;
     }
     return 0;
 }
@@ -130,8 +130,8 @@ fn working_exposure_bounds(output: *f64, output_len: usize): i32 {
         return 3;
     }
     unchecked {
-        *(output as! *f64) = working_exposure_min();
-        *(((output as! usize) + 8) as! *f64) = working_exposure_max();
+        *(output as~ *f64) = working_exposure_min();
+        *(((output as~ usize) + 8) as~ *f64) = working_exposure_max();
     }
     return 0;
 }
@@ -146,25 +146,25 @@ fn compile_split_output_plan(exposure_ev: f64, red_gain: f64, green_gain: f64, b
         return 4;
     }
     unchecked {
-        *((parameters as! usize) as! *f64) = exposure_ev;
-        *(((parameters as! usize) + 8) as! *f64) = red_gain;
-        *(((parameters as! usize) + 16) as! *f64) = green_gain;
-        *(((parameters as! usize) + 24) as! *f64) = blue_gain;
-        *(((parameters as! usize) + 32) as! *f64) = chroma;
-        *((stages as! usize) as! *u32) = 1;
-        *(((stages as! usize) + 4) as! *u32) = 1;
-        *(((stages as! usize) + 8) as! *u32) = 2;
-        *(((stages as! usize) + 12) as! *u32) = 1;
-        *(((stages as! usize) + 16) as! *u32) = 3;
-        *(((stages as! usize) + 20) as! *u32) = 1;
-        *(((stages as! usize) + 24) as! *u32) = 6;
-        *(((stages as! usize) + 28) as! *u32) = 1;
-        *(((stages as! usize) + 32) as! *u32) = 7;
-        *(((stages as! usize) + 36) as! *u32) = 1;
-        *(((stages as! usize) + 40) as! *u32) = 8;
-        *(((stages as! usize) + 44) as! *u32) = 1;
-        *(((stages as! usize) + 48) as! *u32) = 9;
-        *(((stages as! usize) + 52) as! *u32) = 1;
+        *((parameters as~ usize) as~ *f64) = exposure_ev;
+        *(((parameters as~ usize) + 8) as~ *f64) = red_gain;
+        *(((parameters as~ usize) + 16) as~ *f64) = green_gain;
+        *(((parameters as~ usize) + 24) as~ *f64) = blue_gain;
+        *(((parameters as~ usize) + 32) as~ *f64) = chroma;
+        *((stages as~ usize) as~ *u32) = 1;
+        *(((stages as~ usize) + 4) as~ *u32) = 1;
+        *(((stages as~ usize) + 8) as~ *u32) = 2;
+        *(((stages as~ usize) + 12) as~ *u32) = 1;
+        *(((stages as~ usize) + 16) as~ *u32) = 3;
+        *(((stages as~ usize) + 20) as~ *u32) = 1;
+        *(((stages as~ usize) + 24) as~ *u32) = 6;
+        *(((stages as~ usize) + 28) as~ *u32) = 1;
+        *(((stages as~ usize) + 32) as~ *u32) = 7;
+        *(((stages as~ usize) + 36) as~ *u32) = 1;
+        *(((stages as~ usize) + 40) as~ *u32) = 8;
+        *(((stages as~ usize) + 44) as~ *u32) = 1;
+        *(((stages as~ usize) + 48) as~ *u32) = 9;
+        *(((stages as~ usize) + 52) as~ *u32) = 1;
     }
     return 0;
 }

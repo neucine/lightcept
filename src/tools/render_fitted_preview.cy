@@ -194,11 +194,11 @@ fn zeros_u8(count: usize): [:]u8 {
 fn write_working(path: string, working: []f64): i32 {
     const length = working.len() * 8;
     var bytes: [:]u8 = [: length]u8;
-    const pointer = working.ptr as! usize;
+    const pointer = working.ptr as~ usize;
     var index: usize = 0;
     while index < length {
         unchecked {
-            bytes.push(*((pointer + index) as! *const u8));
+            bytes.push(*((pointer + index) as~ *const u8));
         }
         index = index + 1;
     }
@@ -379,8 +379,8 @@ fn render_dng_geometry(source: []const u8, width: usize, height: usize,
         return size.status;
     }
     var orientation: [1]u32 = [0];
-    const orientation_status = dng_orientation.probe(source.ptr as! *const u8,
-        source.len(), orientation[0..].ptr as! *u32, 1
+    const orientation_status = dng_orientation.probe(source.ptr as~ *const u8,
+        source.len(), orientation[0..].ptr as~ *u32, 1
     );
     if orientation_status != 0 {
         return orientation_status;
@@ -617,27 +617,27 @@ fn main(): i32 {
             }
             var baseline: f64 = 0.0;
             unchecked {
-                baseline = *(baseline_bytes[..].ptr as! *const f64);
+                baseline = *(baseline_bytes[..].ptr as~ *const f64);
             }
             if hsl is asset {
                 var working = zeros_f64(width * height * 3);
-                const destination = working[..].ptr as! usize;
+                const destination = working[..].ptr as~ usize;
                 var byte_index: usize = 0;
                 while byte_index < source.len() {
                     unchecked {
-                        *((destination + byte_index) as! *u8) = source[byte_index];
+                        *((destination + byte_index) as~ *u8) = source[byte_index];
                     }
                     byte_index = byte_index + 1;
                 }
                 status = render_hsl(working[..], output[..], width, height, baseline, edits, asset, grade);
             } else {
-                status = preview_develop_plan.render(source[..].ptr as! *const f64,
+                status = preview_develop_plan.render(source[..].ptr as~ *const f64,
                     width * height * 3, output[..].ptr, output.len(), width, height,
                     baseline, edits, no_cancel, 0
                 );
             }
         } else {
-            status = preview_develop_plan.render(source[..].ptr as! *const f64,
+            status = preview_develop_plan.render(source[..].ptr as~ *const f64,
                 width * height * 3, output[..].ptr, output.len(), width, height,
                 0.0, edits, no_cancel, 0
             );

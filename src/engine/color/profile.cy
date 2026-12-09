@@ -35,12 +35,12 @@ fn u64le(bytes: []const u8, offset: usize): u64 {
 }
 
 fn matrix_value(bytes: []const u8, index: usize): f64 {
-    return u64le(bytes, 12 + index * 8) as! f64;
+    return u64le(bytes, 12 + index * 8) as~ f64;
 }
 
 fn residual_value(bytes: []const u8, node: usize, channel: usize): f64 {
     const bits = u32le(bytes, 84 + (node * 3 + channel) * 4);
-    const value = bits as! f32;
+    const value = bits as~ f32;
     return value as f64;
 }
 

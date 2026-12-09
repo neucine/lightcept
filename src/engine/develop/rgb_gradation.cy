@@ -106,22 +106,21 @@ pub fn valid_five_point_edit(edit: FivePointEdit): bool {
 
 fn editor_channel(values: [3]i32): [:]Node {
     const nodes: [:]Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.25,
-            output: (values[0] as f64) / 1000.0
-        }, {
-            input: 0.5,
-            output: (values[1] as f64) / 1000.0
-        }, {
-            input: 0.75,
-            output: (values[2] as f64) / 1000.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.25,
+        output: (values[0] as f64) / 1000.0
+    }, {
+        input: 0.5,
+        output: (values[1] as f64) / 1000.0
+    }, {
+        input: 0.75,
+        output: (values[2] as f64) / 1000.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     return nodes;
 }
 
@@ -206,8 +205,8 @@ pub fn digest(asset: &const Asset, output: []u8,
         offset = offset + 4;
         var index: usize = 0;
         while index < nodes.len() {
-            const words: [2]u64 = [nodes[index].input as! u64,
-                nodes[index].output as! u64
+            const words: [2]u64 = [nodes[index].input as~ u64,
+                nodes[index].output as~ u64
             ];
             var word_index: usize = 0;
             while word_index < 2 {

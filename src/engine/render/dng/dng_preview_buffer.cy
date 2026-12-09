@@ -22,7 +22,7 @@ pub struct DngPreviewInfo {
 }
 
 pub fn probe_raw(source: *const u8, source_len: usize): DngPreviewInfo {
-    if (source as! usize) == 0 or source_len < 8 or source_len > max_source_bytes {
+    if (source as~ usize) == 0 or source_len < 8 or source_len > max_source_bytes {
         return {
             status: 1,
             width: 0,
@@ -48,5 +48,5 @@ pub fn probe(source: []const u8): DngPreviewInfo {
             photometric: 0
         };
     }
-    return probe_raw(source.ptr as! *const u8, source.len());
+    return probe_raw(source.ptr as~ *const u8, source.len());
 }

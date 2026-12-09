@@ -141,7 +141,7 @@ pub fn probe_color_matrices(input: *const u8, length: usize, output: *f64, outpu
 
 fn write_double(output: *f64, index: usize, value: f64): void {
     unchecked {
-        *(((output as! usize) + index * 8) as! *f64) = value as f64;
+        *(((output as~ usize) + index * 8) as~ *f64) = value as f64;
     }
 }
 

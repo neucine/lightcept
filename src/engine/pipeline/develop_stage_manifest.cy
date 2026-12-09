@@ -283,7 +283,7 @@ pub fn write_padded(base: usize, offset: usize, text: string, width: usize): voi
             byte = bytes[position];
         }
         unchecked {
-            *((base + offset + position) as! *u8) = byte as u8;
+            *((base + offset + position) as~ *u8) = byte as u8;
         }
         position = position + 1;
     }
@@ -291,7 +291,7 @@ pub fn write_padded(base: usize, offset: usize, text: string, width: usize): voi
 
 pub fn write_number(base: usize, offset: usize, value: u32): void {
     unchecked {
-        *((base + offset) as! *u32) = value as u32;
+        *((base + offset) as~ *u32) = value as u32;
     }
 }
 
@@ -317,7 +317,7 @@ fn write_descriptor(base: usize, index: usize, entry: StageContractEntry): void 
     var byte: usize = 176;
     while byte < stage_descriptor_bytes {
         unchecked {
-            *((slot + byte) as! *u8) = 0;
+            *((slot + byte) as~ *u8) = 0;
         }
         byte = byte + 1;
     }
@@ -350,16 +350,16 @@ fn describe_stage_contract(
     var index: usize = 0;
     while index < max_declared_stages {
         if index < entries.len() {
-            write_descriptor(stages as! usize, index, entries[index]);
+            write_descriptor(stages as~ usize, index, entries[index]);
         } else {
-            write_descriptor(stages as! usize, index, empty_entry());
+            write_descriptor(stages as~ usize, index, empty_entry());
         }
         index = index + 1;
     }
     unchecked {
-        *(stage_count as! *u32) = entries.len() as u32;
-        *(contract_version as! *u32) = stage_contract_version as u32;
-        *(mask_operands as! *u32) = composed_mask_operands() as u32;
+        *(stage_count as~ *u32) = entries.len() as u32;
+        *(contract_version as~ *u32) = stage_contract_version as u32;
+        *(mask_operands as~ *u32) = composed_mask_operands() as u32;
     }
     return 0;
 }

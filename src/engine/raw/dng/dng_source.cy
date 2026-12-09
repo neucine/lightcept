@@ -237,7 +237,7 @@ fn decode_dng_lossless_bayer(input: *const u8, length: usize, output: *u16, outp
     if not tiff.has_range(length as usize, layout.strip_offset as usize, layout.strip_bytes as usize) {
         return 1;
     }
-    const strip = ((input as! usize) + layout.strip_offset as usize) as! *const u8;
+    const strip = ((input as~ usize) + layout.strip_offset as usize) as~ *const u8;
     return lossless_jpeg.decode(strip, layout.strip_bytes as usize, output, output_len as usize, layout.width as usize, layout.height as usize, layout.bits, cancelled, context);
 }
 
@@ -248,8 +248,8 @@ pub fn decode_lossless_bayer(source: []const u8, samples: []u16, max_pixels: usi
     if source.len() == 0 or samples.len() == 0 {
         return 4;
     }
-    return decode_dng_lossless_bayer(source.ptr as! *const u8, source.len() as usize,
-        samples.ptr as! *u16, samples.len() as usize, max_pixels as usize,
+    return decode_dng_lossless_bayer(source.ptr as~ *const u8, source.len() as usize,
+        samples.ptr as~ *u16, samples.len() as usize, max_pixels as usize,
         cancelled, context
     );
 }
@@ -741,8 +741,8 @@ pub fn has_render_profile(info: DngInfo): bool {
 
 fn write_sample(output: *f32, index: usize, value: f32): void {
     unchecked {
-        const address = (output as! usize) + index * 4;
-        *(address as! *f32) = value;
+        const address = (output as~ usize) + index * 4;
+        *(address as~ *f32) = value;
     }
 }
 

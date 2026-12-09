@@ -24,13 +24,13 @@ pub fn cropped_cfa(stored: u32, left: u32, top: u32): u32 {
 
 fn sample(input: *const u16, index: usize): u32 {
     unchecked {
-        return *(((input as! usize) + index * 2) as! *const u16) as u32;
+        return *(((input as~ usize) + index * 2) as~ *const u16) as u32;
     }
 }
 
 fn write(output: *f32, index: usize, value: f32): void {
     unchecked {
-        *(((output as! usize) + index * 4) as! *f32) = value as f32;
+        *(((output as~ usize) + index * 4) as~ *f32) = value as f32;
     }
 }
 
@@ -44,7 +44,7 @@ pub fn normalize(
     output: *f32, output_len: usize,
     cancelled: fn (usize): bool, context: usize
 ): i32 {
-    if (input as! usize) == 0 or (output as! usize) == 0 {
+    if (input as~ usize) == 0 or (output as~ usize) == 0 {
         return 4;
     }
     const w = stored_width as usize;

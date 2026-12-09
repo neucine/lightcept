@@ -14,14 +14,14 @@ pub fn sample_picked_hue(input: native_buffer.ReadBuffer): i32 {
     if input.length != 24 {
         return -1;
     }
-    const pixels = input.pointer as! *const f64;
+    const pixels = input.pointer as~ *const f64;
     var red: f64 = 0.0;
     var green: f64 = 0.0;
     var blue: f64 = 0.0;
     unchecked {
         red = *pixels;
-        green = *(((pixels as! usize) + 8) as! *const f64);
-        blue = *(((pixels as! usize) + 16) as! *const f64);
+        green = *(((pixels as~ usize) + 8) as~ *const f64);
+        blue = *(((pixels as~ usize) + 16) as~ *const f64);
     }
     return picked_color.sample_hue(red, green, blue);
 }
@@ -41,7 +41,7 @@ pub fn render_picked_mask(input: native_buffer.ReadBuffer, output: native_buffer
     if not picked_color.valid(edit) {
         return 1;
     }
-    return picked_color.mask_rgba(input.pointer as! *const f64, input.length / 8, source_width, source_height, edit, output.pointer, output.length, mask_width, mask_height);
+    return picked_color.mask_rgba(input.pointer as~ *const f64, input.length / 8, source_width, source_height, edit, output.pointer, output.length, mask_width, mask_height);
 }
 
 // Numeric values are fixed by the generated Neiv command boundary.

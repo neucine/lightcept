@@ -4,28 +4,28 @@ import .dng.preview_callbacks;
 import .nef.nef_callbacks;
 import neiv.native_buffer;
 export c("neiv_callback_sample_picked_hue") fn neiv_callback_sample_picked_hue(input_ptr: *const c_uchar, input_len: c_size_t): c_int {
-    if (input_ptr as! usize) == 0 {
+    if (input_ptr as~ usize) == 0 {
         return 1;
     }
     const input: native_buffer.ReadBuffer = {
-        pointer: input_ptr as! *const u8,
+        pointer: input_ptr as~ *const u8,
         length: input_len as usize
     };
     return app.sample_picked_hue(input) as c_int;
 }
 export c("neiv_callback_render_picked_mask") fn neiv_callback_render_picked_mask(input_ptr: *const c_uchar, input_len: c_size_t, output_ptr: *c_uchar, output_len: c_size_t, source_width: c_size_t, source_height: c_size_t, mask_width: c_size_t, mask_height: c_size_t, hue: c_int, width: c_int, softness: c_int): c_int {
-    if (input_ptr as! usize) == 0 {
+    if (input_ptr as~ usize) == 0 {
         return 1;
     }
-    if (output_ptr as! usize) == 0 {
+    if (output_ptr as~ usize) == 0 {
         return 1;
     }
     const input: native_buffer.ReadBuffer = {
-        pointer: input_ptr as! *const u8,
+        pointer: input_ptr as~ *const u8,
         length: input_len as usize
     };
     const output: native_buffer.WriteBuffer = {
-        pointer: output_ptr as! *u8,
+        pointer: output_ptr as~ *u8,
         length: output_len as usize
     };
     return app.render_picked_mask(input, output, source_width as usize, source_height as usize, mask_width as usize, mask_height as usize, hue as i32, width as i32, softness as i32) as c_int;
@@ -61,59 +61,59 @@ export c("neiv_callback_complete_open") fn neiv_callback_complete_open(window: c
     app.complete_open(window as i64, generation as u32, status as i32);
 }
 export c("neiv_callback_open_camera_dng") fn neiv_callback_open_camera_dng(path: *const c_uchar): c_int {
-    return preview_callbacks.open_camera_dng(path as! *const u8) as c_int;
+    return preview_callbacks.open_camera_dng(path as~ *const u8) as c_int;
 }
 export c("neiv_callback_dng_info") fn neiv_callback_dng_info(input_ptr: *const c_uchar, input_len: c_size_t, width: *c_uint, height: *c_uint): c_int {
-    if (input_ptr as! usize) == 0 {
+    if (input_ptr as~ usize) == 0 {
         return 1;
     }
     const input: native_buffer.ReadBuffer = {
-        pointer: input_ptr as! *const u8,
+        pointer: input_ptr as~ *const u8,
         length: input_len as usize
     };
-    return preview_callbacks.dng_info(input, width as! *u32, height as! *u32) as c_int;
+    return preview_callbacks.dng_info(input, width as~ *u32, height as~ *u32) as c_int;
 }
 export c("neiv_callback_render_dng") fn neiv_callback_render_dng(input_ptr: *const c_uchar, input_len: c_size_t, output_ptr: *c_uchar, output_len: c_size_t, width: c_size_t, height: c_size_t): c_int {
-    if (input_ptr as! usize) == 0 {
+    if (input_ptr as~ usize) == 0 {
         return 1;
     }
-    if (output_ptr as! usize) == 0 {
+    if (output_ptr as~ usize) == 0 {
         return 1;
     }
     const input: native_buffer.ReadBuffer = {
-        pointer: input_ptr as! *const u8,
+        pointer: input_ptr as~ *const u8,
         length: input_len as usize
     };
     const output: native_buffer.WriteBuffer = {
-        pointer: output_ptr as! *u8,
+        pointer: output_ptr as~ *u8,
         length: output_len as usize
     };
     return preview_callbacks.render_dng(input, output, width as usize, height as usize) as c_int;
 }
 export c("neiv_callback_render_prepared_dng") fn neiv_callback_render_prepared_dng(working_ptr: *const c_uchar, working_len: c_size_t, baseline_ptr: *const c_uchar, baseline_len: c_size_t, output_ptr: *c_uchar, output_len: c_size_t, width: c_size_t, height: c_size_t, exposure_tenths: c_int, contrast_percent: c_int, shadows_percent: c_int, highlights_percent: c_int, blacks_percent: c_int, whites_percent: c_int, warmth_percent: c_int, tint_percent: c_int, vibrance_percent: c_int, saturation_percent: c_int, clarity_percent: c_int, texture_percent: c_int): c_int {
-    if (working_ptr as! usize) == 0 {
+    if (working_ptr as~ usize) == 0 {
         return 1;
     }
-    if (baseline_ptr as! usize) == 0 {
+    if (baseline_ptr as~ usize) == 0 {
         return 1;
     }
-    if (output_ptr as! usize) == 0 {
+    if (output_ptr as~ usize) == 0 {
         return 1;
     }
     const working: native_buffer.ReadBuffer = {
-        pointer: working_ptr as! *const u8,
+        pointer: working_ptr as~ *const u8,
         length: working_len as usize
     };
     const baseline: native_buffer.ReadBuffer = {
-        pointer: baseline_ptr as! *const u8,
+        pointer: baseline_ptr as~ *const u8,
         length: baseline_len as usize
     };
     const output: native_buffer.WriteBuffer = {
-        pointer: output_ptr as! *u8,
+        pointer: output_ptr as~ *u8,
         length: output_len as usize
     };
     return preview_callbacks.render_prepared_dng(working, baseline, output, width as usize, height as usize, exposure_tenths as i32, contrast_percent as i32, shadows_percent as i32, highlights_percent as i32, blacks_percent as i32, whites_percent as i32, warmth_percent as i32, tint_percent as i32, vibrance_percent as i32, saturation_percent as i32, clarity_percent as i32, texture_percent as i32) as c_int;
 }
 export c("neiv_callback_open_camera_nef") fn neiv_callback_open_camera_nef(path: *const c_uchar): c_int {
-    return nef_callbacks.open_camera_nef(path as! *const u8) as c_int;
+    return nef_callbacks.open_camera_nef(path as~ *const u8) as c_int;
 }

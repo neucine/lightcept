@@ -175,10 +175,10 @@ pub fn prepare_camera(normalized: []const f32, source_width: usize, source_heigh
     if cancelled(context) {
         return 7;
     }
-    const spatial_status = spatial_highlight.reconstruct(camera.ptr as! *f32, source_width as usize, source_height as usize,
-        gain[0..].ptr as! *const f32, source.ptr as! *f32, source_meta[0..].ptr as! *const usize, need.source_levels as usize,
-        rim.ptr as! *f32, rim_meta[0..].ptr as! *const usize, need.rim_levels as usize,
-        lum.ptr as! *f32, touched.ptr as! *u8, near.ptr as! *u8,
+    const spatial_status = spatial_highlight.reconstruct(camera.ptr as~ *f32, source_width as usize, source_height as usize,
+        gain[0..].ptr as~ *const f32, source.ptr as~ *f32, source_meta[0..].ptr as~ *const usize, need.source_levels as usize,
+        rim.ptr as~ *f32, rim_meta[0..].ptr as~ *const usize, need.rim_levels as usize,
+        lum.ptr as~ *f32, touched.ptr as~ *u8, near.ptr as~ *u8,
         camera.len() as usize, 3, source.len() as usize, (need.source_levels * 3) as usize,
         rim.len() as usize, (need.rim_levels * 3) as usize, lum.len() as usize, touched.len() as usize, near.len() as usize
     );
@@ -193,13 +193,13 @@ pub fn prepare_camera(normalized: []const f32, source_width: usize, source_heigh
 
 // Applies user edits to a prepared camera-linear RGB raster.
 pub fn render_prepared(camera: []const f32, source_width: usize, source_height: usize, matrix: [9]f64, default_exposure: f64, user_exposure: f64, contrast_slope: f64, orientation: u32, output: []u8, width: usize, height: usize, cancelled: fn (usize): bool, context: usize): i32 {
-    return camera_rgb_render.render_preview_with_contrast(camera.ptr as! *const f32, camera.len(), source_width, source_height, matrix[0..].ptr as! *const f64, 9, output.ptr as! *u8, output.len(), width, height, default_exposure, user_exposure, contrast_slope, orientation, cancelled, context);
+    return camera_rgb_render.render_preview_with_contrast(camera.ptr as~ *const f32, camera.len(), source_width, source_height, matrix[0..].ptr as~ *const f64, 9, output.ptr as~ *u8, output.len(), width, height, default_exposure, user_exposure, contrast_slope, orientation, cancelled, context);
 }
 
 // WorkingPreviewV1: build an oriented, area-averaged f64 scene-linear
 // Rec.2020/D65 preview after reconstruction. Output is width * height * 3.
 pub fn prepare_working_preview(camera: []const f32, source_width: usize, source_height: usize, matrix: [9]f64, orientation: u32, output: []f64, width: usize, height: usize, cancelled: fn (usize): bool, context: usize): i32 {
-    return camera_rgb_render.camera_rgb_to_working_preview(camera.ptr as! *const f32, camera.len(), source_width, source_height, matrix[0..].ptr as! *const f64, 9, output.ptr as! *f64, output.len(), width, height, orientation, cancelled, context);
+    return camera_rgb_render.camera_rgb_to_working_preview(camera.ptr as~ *const f32, camera.len(), source_width, source_height, matrix[0..].ptr as~ *const f64, 9, output.ptr as~ *f64, output.len(), width, height, orientation, cancelled, context);
 }
 
 // Upright source-pixel rectangle from a prepared full camera RGB raster.
@@ -211,8 +211,8 @@ pub fn prepare_working_region(camera: []const f32, source_width: usize,
     output: []f64, cancelled: fn (usize): bool, context: usize
 ): i32 {
     return camera_rgb_render.camera_rgb_to_working_region(
-        camera.ptr as! *const f32, camera.len(), source_width, source_height,
-        matrix[0..].ptr as! *const f64, 9, output.ptr as! *f64,
+        camera.ptr as~ *const f32, camera.len(), source_width, source_height,
+        matrix[0..].ptr as~ *const f64, 9, output.ptr as~ *f64,
         output.len(), region_width, region_height, orientation,
         left, top, region_width, region_height, cancelled, context
     );

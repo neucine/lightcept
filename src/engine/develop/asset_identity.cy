@@ -4,7 +4,7 @@ import .engine.develop.channel_mixer;
 // Exact IEEE-754 bit identity for validated Cyna-only develop assets.
 // This fixed-size in-memory key is not a file format or cryptographic digest.
 pub fn float_bits(value: f64): u64 {
-    return value as! u64;
+    return value as~ u64;
 }
 
 pub struct CurveKey {

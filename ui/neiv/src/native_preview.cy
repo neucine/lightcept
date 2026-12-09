@@ -25,12 +25,12 @@ pub fn select_project(window: i64, generation: u32): i32 {
 
 extern c("lightcept_native_save_project") fn host_save_project(window: c_long, generation: c_uint, values: *const c_int, length: c_uint, cursor: c_uint, revision: c_uint): c_int;
 pub fn save_project_native(window: i64, generation: u32, values: *const i32, length: u32, cursor: u32, revision: u32): i32 {
-    return host_save_project(window as c_long, generation as c_uint, values as! *const c_int, length as c_uint, cursor as c_uint, revision as c_uint) as i32;
+    return host_save_project(window as c_long, generation as c_uint, values as~ *const c_int, length as c_uint, cursor as c_uint, revision as c_uint) as i32;
 }
 
 extern c("lightcept_native_export_tiff") fn host_export_tiff(window: c_long, generation: c_uint, values: *const c_int): c_int;
 pub fn export_tiff_native(window: i64, generation: u32, values: *const i32): i32 {
-    return host_export_tiff(window as c_long, generation as c_uint, values as! *const c_int) as i32;
+    return host_export_tiff(window as c_long, generation as c_uint, values as~ *const c_int) as i32;
 }
 
 extern c("lightcept_native_export_status") fn host_export_status(window: c_long): c_int;
@@ -100,7 +100,7 @@ pub fn snapshot_text(values: SnapshotValues): string {
     if values.can_redo {
         redo_flag = 1;
     }
-    const count = write_snapshot(bytes[..].ptr as! *c_char, 4096,
+    const count = write_snapshot(bytes[..].ptr as~ *c_char, 4096,
         values.window, values.document_id,
         values.generation, values.committed, values.phase as u32, present, values.failure as u32,
         values.exposure_tenths, values.contrast_percent, values.shadows_percent, values.highlights_percent, values.blacks_percent, values.whites_percent, values.warmth_percent, values.tint_percent, values.vibrance_percent, values.saturation_percent, values.clarity_percent, values.texture_percent, editable, values.edit_revision, undo_flag, redo_flag, values.history_length, values.history_cursor, values.project_status as u32
@@ -192,7 +192,7 @@ extern c("lightcept_native_rerender_history") fn host_rerender_history(window: c
 extern c("lightcept_native_source_canvas_size") fn host_source_canvas_size(window: c_long, generation: c_uint, width: *c_size_t, height: *c_size_t): c_int;
 pub fn source_canvas_size(window: i64, generation: u32, width: *usize, height: *usize): i32 {
     return host_source_canvas_size(window as c_long, generation as c_uint,
-        width as! *c_size_t, height as! *c_size_t
+        width as~ *c_size_t, height as~ *c_size_t
     ) as i32;
 }
 extern c("lightcept_native_set_crop_mode") fn host_set_crop_mode(window: c_long, enabled: c_int): c_int;
@@ -229,7 +229,7 @@ pub fn show_color_selection(window: i64, enabled: bool, hue: i32,
 }
 pub fn rerender_history(window: i64, generation: u32, values: *const i32, length: usize): i32 {
     return host_rerender_history(window as c_long, generation as c_uint,
-        values as! *const c_int, length as c_size_t
+        values as~ *const c_int, length as c_size_t
     ) as i32;
 }
 
@@ -265,17 +265,17 @@ pub fn create_histogram(window: i64): i64 {
 
 extern c("lightcept_native_file_size") fn host_file_size(path: *const c_char): c_size_t;
 pub fn file_size(path: *const u8): usize {
-    return host_file_size(path as! *const c_char) as usize;
+    return host_file_size(path as~ *const c_char) as usize;
 }
 
 extern c("lightcept_native_read_file") fn host_read_file(path: *const c_char, output: *c_uchar, length: c_size_t): c_int;
 pub fn read_file(path: *const u8, output: *u8, length: usize): i32 {
-    return host_read_file(path as! *const c_char, output as! *c_uchar, length as c_size_t) as i32;
+    return host_read_file(path as~ *const c_char, output as~ *c_uchar, length as c_size_t) as i32;
 }
 
 extern c("lightcept_native_publish_frame") fn host_publish_frame(pixels: *const c_uchar, length: c_size_t, width: c_size_t, height: c_size_t, generation: c_uint): c_int;
 pub fn publish_frame(pixels: *const u8, length: usize, width: usize, height: usize, generation: u32): i32 {
-    return host_publish_frame(pixels as! *const c_uchar, length as c_size_t, width as c_size_t, height as c_size_t, generation as c_uint) as i32;
+    return host_publish_frame(pixels as~ *const c_uchar, length as c_size_t, width as c_size_t, height as c_size_t, generation as c_uint) as i32;
 }
 
 extern c("lightcept_native_should_cancel") fn host_should_cancel(): c_int;
@@ -304,5 +304,5 @@ pub fn destroy_surface(handle: i64): i32 {
 
 extern c("lightcept_native_publish_prepared") fn host_publish_prepared(working: *const c_uchar, working_length: c_size_t, baseline: *const c_uchar, width: c_size_t, height: c_size_t, source_width: c_size_t, source_height: c_size_t, generation: c_uint): c_int;
 pub fn publish_prepared(working: *const f64, working_length: usize, baseline: *const f64, width: usize, height: usize, source_width: usize, source_height: usize, generation: u32): i32 {
-    return host_publish_prepared(working as! *const c_uchar, working_length as c_size_t, baseline as! *const c_uchar, width as c_size_t, height as c_size_t, source_width as c_size_t, source_height as c_size_t, generation as c_uint) as i32;
+    return host_publish_prepared(working as~ *const c_uchar, working_length as c_size_t, baseline as~ *const c_uchar, width as c_size_t, height as c_size_t, source_width as c_size_t, source_height as c_size_t, generation as c_uint) as i32;
 }

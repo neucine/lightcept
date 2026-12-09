@@ -48,9 +48,9 @@ pub fn finite_sample64(value: f64): bool {
 // These are IEEE 754 bit patterns, so constructing them does not depend on
 // overflow behavior in the hosted math library.
 pub fn positive_infinity32(): f32 {
-    return (2139095040 as u32) as! f32;
+    return (2139095040 as u32) as~ f32;
 }
 
 pub fn positive_infinity64(): f64 {
-    return (9218868437227405312 as u64) as! f64;
+    return (9218868437227405312 as u64) as~ f64;
 }
