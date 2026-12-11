@@ -70,11 +70,11 @@ pub fn write_word(output: *u8, index: usize, value: u16): void {
 }
 
 pub fn quantize(value: f64): u8 {
-    return math.round_f64(value * (255.0 as f64)) as u8;
+    return math.round<f64>(value * (255.0 as f64)) as u8;
 }
 
 pub fn quantize16(value: f64): u16 {
-    return math.round_f64(value * (65535.0 as f64)) as u16;
+    return math.round<f64>(value * (65535.0 as f64)) as u16;
 }
 
 // Status: 0 success, 1 extent, 2 limit, 3 shape, 4 parameters, 5 samples.
@@ -100,9 +100,9 @@ fn render_preview(input: *const f32, input_len: usize, output: *u8, output_len: 
             return 5;
         }
         const encoded = working_pixel.encode_working_srgb_plan_pixel(red, green, blue, plan);
-        write_byte(output, out_offset, math.round_f64(encoded.red * (255.0 as f64)) as u8);
-        write_byte(output, out_offset + 1, math.round_f64(encoded.green * (255.0 as f64)) as u8);
-        write_byte(output, out_offset + 2, math.round_f64(encoded.blue * (255.0 as f64)) as u8);
+        write_byte(output, out_offset, math.round<f64>(encoded.red * (255.0 as f64)) as u8);
+        write_byte(output, out_offset + 1, math.round<f64>(encoded.green * (255.0 as f64)) as u8);
+        write_byte(output, out_offset + 2, math.round<f64>(encoded.blue * (255.0 as f64)) as u8);
         write_byte(output, out_offset + 3, 255);
         pixel = pixel + 1;
     }

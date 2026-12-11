@@ -310,7 +310,7 @@ test "Z8 NEF RGB16 uses the same scene rendering and bounds" {
 
 test "Z8 NEF headless export produces profiled RGB16 TIFF bytes" {
     const source = complete_fixture();
-    const icc = fs.read_bytes("src/engine/assets/sRGB2014.icc") catch (error) {
+    const icc = fs.read<[:]u8>("src/engine/assets/sRGB2014.icc") catch (error) {
         assert(false);
         return;
     };
@@ -340,7 +340,7 @@ test "Z8 NEF headless export produces profiled RGB16 TIFF bytes" {
 
 test "Z8 NEF developed TIFF applies the saved Detail controls" {
     const source = complete_fixture();
-    const icc = fs.read_bytes("src/engine/assets/sRGB2014.icc") catch (error) {
+    const icc = fs.read<[:]u8>("src/engine/assets/sRGB2014.icc") catch (error) {
         assert(false);
         return;
     };

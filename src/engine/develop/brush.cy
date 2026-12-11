@@ -92,7 +92,7 @@ fn stroke_coverage(asset: &const BrushAsset, stroke: Stroke, x: f64, y: f64): f6
         }
         index = index + 1;
     }
-    const distance = math.sqrt_f64(distance_squared as f64) as f64;
+    const distance = math.sqrt<f64>(distance_squared as f64) as f64;
     const inner = stroke.radius_pixels * stroke.inner_fraction;
     if distance <= inner {
         return 1.0;

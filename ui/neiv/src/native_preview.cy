@@ -108,7 +108,10 @@ pub fn snapshot_text(values: SnapshotValues): string {
     if count < 0 {
         return "";
     }
-    return string.from(bytes[..count as usize]);
+    return string.from(bytes[..count as usize]) catch (code) {
+        const ignored = code;
+        return "";
+    };
 }
 
 extern c("lightcept_native_document_lock") fn host_lock_documents(): void;

@@ -57,7 +57,7 @@ fn radius_scale(width: usize, height: usize, asset: LensAsset): f64 {
     if (height - 1) as f64 - cy > dy {
         dy = (height - 1) as f64 - cy;
     }
-    return math.sqrt_f64(dx * dx + dy * dy);
+    return math.sqrt<f64>(dx * dx + dy * dy);
 }
 
 fn distorted_radius(radius: f64, k1: f64): f64 {
@@ -88,7 +88,7 @@ fn source_point(width: usize, height: usize,
     const dx = x - cx;
     const dy = y - cy;
     const scale = radius_scale(width, height, asset);
-    const radius = math.sqrt_f64(dx * dx + dy * dy) / scale;
+    const radius = math.sqrt<f64>(dx * dx + dy * dy) / scale;
     const factor = 1.0 - asset.k1 + asset.k1 * radius * radius;
     const mapped_x = cx + factor * dx;
     const mapped_y = cy + factor * dy;
@@ -119,7 +119,7 @@ pub fn map_source_point(width: usize, height: usize,
     const cy = center_y(height, asset);
     const dx = x - cx;
     const dy = y - cy;
-    const distance = math.sqrt_f64(dx * dx + dy * dy);
+    const distance = math.sqrt<f64>(dx * dx + dy * dy);
     if distance == 0.0 {
         return {
             x: cx,

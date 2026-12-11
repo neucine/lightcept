@@ -81,7 +81,7 @@ pub fn estimate(input: []const u8, width: usize, height: usize,
                     const angle = first_angle + (bin as i32) * angle_step;
                     const intercept = (y as f64) - slope(angle)
                     * ((x as f64) - ((width - 1) as f64) * 0.5);
-                    const row = math.round_f64(intercept) as i32 + margin as i32;
+                    const row = math.round<f64>(intercept) as i32 + margin as i32;
                     if row >= 0 and (row as usize) < row_bins {
                         const index = bin * row_bins + row as usize;
                         votes[index] = votes[index] + 1;

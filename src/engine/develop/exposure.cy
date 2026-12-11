@@ -44,7 +44,7 @@ pub fn apply_image(input: []const f32, width: usize, height: usize,
     if input.len() != pixels * 3 or output.len() != pixels * 3 {
         return 2;
     }
-    const gain = math.pow_f64(2.0, asset.ev);
+    const gain = math.pow<f64>(2.0, asset.ev);
     var pass: usize = 0;
     while pass < 2 {
         var row: usize = 0;

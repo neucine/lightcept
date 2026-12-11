@@ -39,7 +39,7 @@ test "SHA-256 matches FIPS empty and abc vectors" {
 }
 
 test "SHA-256 matches pinned sRGB ICC asset and preserves output on cancellation" {
-    const icc = fs.read_bytes("src/engine/assets/sRGB2014.icc") catch (error) {
+    const icc = fs.read<[:]u8>("src/engine/assets/sRGB2014.icc") catch (error) {
         assert(false);
         return;
     };

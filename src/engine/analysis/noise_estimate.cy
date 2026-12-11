@@ -132,8 +132,8 @@ pub fn measure(input: []const f32, width: usize, height: usize, cfa: [4]u32,
         red_variance: red_variance,
         green_variance: green_variance,
         blue_variance: blue_variance,
-        red_sigma: math.sqrt_f64(red_variance as f64) as f64,
-        green_sigma: math.sqrt_f64(green_variance as f64) as f64,
-        blue_sigma: math.sqrt_f64(blue_variance as f64) as f64
+        red_sigma: math.sqrt<f64>(red_variance as f64) as f64,
+        green_sigma: math.sqrt<f64>(green_variance as f64) as f64,
+        blue_sigma: math.sqrt<f64>(blue_variance as f64) as f64
     };
 }

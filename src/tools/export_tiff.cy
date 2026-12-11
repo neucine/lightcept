@@ -351,7 +351,7 @@ fn export_nef(source: []const u8, icc: []const u8,
             return status;
         }
     }
-    fs.write_bytes(output_path, tiff[..]) catch (error) {
+    fs.write<[]const u8>(output_path, tiff[..]) catch (error) {
         return 1;
     };
     return 0;
@@ -502,7 +502,7 @@ fn export_dng(source: []const u8, icc: []const u8,
             return status;
         }
     }
-    fs.write_bytes(output_path, tiff[..]) catch (error) {
+    fs.write<[]const u8>(output_path, tiff[..]) catch (error) {
         return 1;
     };
     return 0;
@@ -514,7 +514,7 @@ fn main(): i32 {
         println("usage: export_tiff SOURCE ICC REQUEST OUTPUT");
         return 4;
     }
-    const request = fs.read_bytes(args[3]) catch (error) {
+    const request = fs.read<[:]u8>(args[3]) catch (error) {
         return 1;
     };
     if request.len() != 52 and request.len() != 76 and request.len() != 80
@@ -589,13 +589,13 @@ fn main(): i32 {
     if not preview_develop_plan.valid(edits) {
         return 5;
     }
-    const source = fs.read_bytes(args[1]) catch (error) {
+    const source = fs.read<[:]u8>(args[1]) catch (error) {
         return 1;
     };
     if source.len() < 8 or source.len() > 512 * 1024 * 1024 {
         return 3;
     }
-    const icc = fs.read_bytes(args[2]) catch (error) {
+    const icc = fs.read<[:]u8>(args[2]) catch (error) {
         return 1;
     };
     if format == 1 {

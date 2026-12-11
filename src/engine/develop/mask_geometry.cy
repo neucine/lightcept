@@ -30,7 +30,7 @@ pub fn valid(asset: EllipseAsset): bool {
 pub fn coverage(asset: EllipseAsset, x: f64, y: f64): f64 {
     const dx = (x - asset.center_x) / asset.radius_x;
     const dy = (y - asset.center_y) / asset.radius_y;
-    const radius = math.sqrt_f64((dx * dx + dy * dy) as f64) as f64;
+    const radius = math.sqrt<f64>((dx * dx + dy * dy) as f64) as f64;
     if radius <= asset.inner_fraction {
         return 1.0;
     }

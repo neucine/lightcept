@@ -1,0 +1,6 @@
+steps:
+  - label: ":mag: Lightcept checks"
+    key: fast
+    command: .buildkite/scripts/fast-checks.sh
+    agents:
+      queue: macos-local

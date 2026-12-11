@@ -435,7 +435,7 @@ fn main(): i32 {
     if args.len() != 4 {
         return 4;
     }
-    const request = fs.read_bytes(args[2]) catch (error) {
+    const request = fs.read<[:]u8>(args[2]) catch (error) {
         return 1;
     };
     if request.len() != 68 and request.len() != 92 and request.len() != 96
@@ -478,7 +478,7 @@ fn main(): i32 {
         width: width as usize,
         height: height as usize
     };
-    const source = fs.read_bytes(args[1]) catch (error) {
+    const source = fs.read<[:]u8>(args[1]) catch (error) {
         return 1;
     };
     if source.len() < 8 or source.len() > 512 * 1024 * 1024 {
@@ -548,7 +548,7 @@ fn main(): i32 {
             return curve_status as i32;
         }
     }
-    fs.write_bytes(args[3], output[..]) catch (error) {
+    fs.write<[]const u8>(args[3], output[..]) catch (error) {
         return 1;
     };
     return 0;
