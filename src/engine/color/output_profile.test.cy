@@ -9,7 +9,7 @@ fn cancel(context: usize): bool {
 }
 
 test "output profile validates the pinned asset and exact candidate bytes" {
-    const pinned = fs.read_bytes("src/engine/assets/sRGB2014.icc") catch (error) {
+    const pinned = fs.read<[:]u8>("src/engine/assets/sRGB2014.icc") catch (error) {
         assert(false);
         return;
     };

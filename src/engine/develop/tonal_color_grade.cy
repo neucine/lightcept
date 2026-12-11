@@ -141,10 +141,10 @@ fn grade_pixel(red: f64, green: f64, blue: f64, edit: Edit): [3]f64 {
         (wheel.luminance_percent as f64) / 100.0;
         index = index + 1;
     }
-    const gain = math.pow_f64(2.0, luminance_ev);
+    const gain = math.pow<f64>(2.0, luminance_ev);
     // A black pixel has no light to color. The square-root response keeps
     // grading visible in deep shadows without adding a colored black floor.
-    const tint_scale = math.sqrt_f64(positive * 0.18) * 0.55;
+    const tint_scale = math.sqrt<f64>(positive * 0.18) * 0.55;
     return [(red + tint[0] * tint_scale) * gain,
         (green + tint[1] * tint_scale) * gain,
         (blue + tint[2] * tint_scale) * gain

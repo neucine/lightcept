@@ -20,7 +20,7 @@ fn main(): i32 {
     if args.len() != 3 {
         return 4;
     }
-    const request = fs.read_bytes(args[1]) catch (error) {
+    const request = fs.read<[:]u8>(args[1]) catch (error) {
         return 1;
     };
     if request.len() != 8 {
@@ -28,7 +28,7 @@ fn main(): i32 {
     }
     const width = unsigned32(request[..], 0);
     const height = unsigned32(request[..], 4);
-    const input = fs.read_bytes(args[2]) catch (error) {
+    const input = fs.read<[:]u8>(args[2]) catch (error) {
         return 1;
     };
     const result = auto_level.estimate(input[..], width, height, no_cancel, 0);

@@ -39,7 +39,7 @@ fn failure(status: u32): Proposal {
 }
 
 fn exposure_for(target: f64, observed: f64): f64 {
-    return math.log2_f64((target / observed) as f64) as f64;
+    return math.log2<f64>((target / observed) as f64) as f64;
 }
 
 // Percentile is in basis points, 0..10000. Target is linear reference-white

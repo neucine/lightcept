@@ -140,8 +140,8 @@ fn interpolate(p: *const f32, meta: *const usize, level: usize, n: usize, scale:
     const h = read_usize(meta, level * 3 + 2);
     const fx = clamp(((x as f32) + (0.5 as f32)) / scale - (0.5 as f32), 0.0, (w - 1) as f32);
     const fy = clamp(((y as f32) + (0.5 as f32)) / scale - (0.5 as f32), 0.0, (h - 1) as f32);
-    const x0 = math.floor_f32(fx as f32) as usize;
-    const y0 = math.floor_f32(fy as f32) as usize;
+    const x0 = math.floor<f32>(fx as f32) as usize;
+    const y0 = math.floor<f32>(fy as f32) as usize;
     const x1 = min_usize(x0 + 1, w - 1);
     const y1 = min_usize(y0 + 1, h - 1);
     const tx = fx - x0 as f32;
@@ -232,8 +232,8 @@ fn estimate_source_texels(rgb: *const f32, w: usize, h: usize, wb: [3]f32, sourc
         }
         y = y + 1;
     }
-    const edge_lo = math.exp2_f32(bits_value(edge_transition_start_ev_bits) as f32) as f32;
-    const edge_hi = math.exp2_f32(bits_value(edge_transition_end_ev_bits) as f32) as f32;
+    const edge_lo = math.exp2<f32>(bits_value(edge_transition_start_ev_bits) as f32) as f32;
+    const edge_hi = math.exp2<f32>(bits_value(edge_transition_end_ev_bits) as f32) as f32;
     y = 0;
     while y < ch {
         var x: usize = 0;
@@ -488,7 +488,7 @@ fn exposure_contradiction(p: [3]f32, q: [3]f32, cl: [3]bool, r: [3]f32): f32 {
         c = c + 1;
     }
     if hi > (0.0 as f32) and lo > (0.0 as f32) and lo < bits_value(largest_finite_bits) {
-        return max(math.log2_f32((hi / lo) as f32) as f32, 0.0);
+        return max(math.log2<f32>((hi / lo) as f32) as f32, 0.0);
     }
     return 0.0;
 }
@@ -501,7 +501,7 @@ fn log_chroma_distance(a: [3]f32, b: [3]f32): f32 {
         var j = i + 1;
         while j < 3 {
             const ratio = max(a[i], bits_value(luminance_floor_bits)) * max(b[j], bits_value(luminance_floor_bits)) / (max(a[j], bits_value(luminance_floor_bits)) * max(b[i], bits_value(luminance_floor_bits)));
-            result = max(result, max(math.log2_f32(ratio as f32) as f32, -(math.log2_f32(ratio as f32) as f32)));
+            result = max(result, max(math.log2<f32>(ratio as f32) as f32, -(math.log2<f32>(ratio as f32) as f32)));
             j = j + 1;
         }
         i = i + 1;
@@ -611,13 +611,13 @@ fn repair_clipped_pixels(rgb: *f32, w: usize, h: usize, wb: [3]f32, source: *con
                             } else if weight >= (1.0 as f32) {
                                 value = 1.0;
                             } else {
-                                value = math.pow_f32((b / a) as f32, ((1.0 as f32) - weight) as f32) as f32;
+                                value = math.pow<f32>((b / a) as f32, ((1.0 as f32) - weight) as f32) as f32;
                             }
                         }
                         ratio = max(ratio, value);
                         c = c + 1;
                     }
-                    const past = min(math.log2_f32(ratio as f32) as f32, bits_value(maximum_log_ratio_ev_bits));
+                    const past = min(math.log2<f32>(ratio as f32) as f32, bits_value(maximum_log_ratio_ev_bits));
                     rim_mix = smooth(bits_value(rim_mix_start_ev_bits), bits_value(rim_mix_end_ev_bits), past);
                     const s = edge[0] + edge[1] + edge[2];
                     if (1.0 as f32) > rim_mix and s > bits_value(luminance_floor_bits) {
@@ -672,13 +672,13 @@ fn repair_clipped_pixels(rgb: *f32, w: usize, h: usize, wb: [3]f32, source: *con
                 c = 0;
                 while c < 3 {
                     if cl[c] {
-                        above = max(above, math.log2_f32(max(out[c] / max(q[c], bits_value(ratio_floor_bits)), 1.0) as f32) as f32);
+                        above = max(above, math.log2<f32>(max(out[c] / max(q[c], bits_value(ratio_floor_bits)), 1.0) as f32) as f32);
                     } else {
                         lowest = min(lowest, p[c]);
                     }
                     c = c + 1;
                 }
-                const below = max(math.log2_f32((bits_value(clip_threshold_bits) / max(lowest, bits_value(luminance_floor_bits))) as f32) as f32, 0.0);
+                const below = max(math.log2<f32>((bits_value(clip_threshold_bits) / max(lowest, bits_value(luminance_floor_bits))) as f32) as f32, 0.0);
                 var way: f32 = 0.0;
                 if above > (0.0 as f32) and lowest < bits_value(clip_threshold_bits) {
                     way = above / (above + below);

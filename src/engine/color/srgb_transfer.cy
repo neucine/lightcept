@@ -12,7 +12,7 @@ pub fn encode(linear: f64): f64 {
     if linear <= 0.0031308 {
         return 12.92 * linear;
     }
-    return 1.055 * math.pow_f64(linear, 0.4166666666666667) - 0.055;
+    return 1.055 * math.pow<f64>(linear, 0.4166666666666667) - 0.055;
 }
 
 // Immutable row-major interleaved f32 linear-sRGB input and disjoint encoded

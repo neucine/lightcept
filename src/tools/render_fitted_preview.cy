@@ -202,7 +202,7 @@ fn write_working(path: string, working: []f64): i32 {
         }
         index = index + 1;
     }
-    fs.write_bytes(path, bytes[..]) catch (error) {
+    fs.write<[]const u8>(path, bytes[..]) catch (error) {
         return 1;
     };
     return 0;
@@ -494,7 +494,7 @@ fn main(): i32 {
     if args.len() != 5 {
         return 4;
     }
-    const request = fs.read_bytes(args[2]) catch (error) {
+    const request = fs.read<[:]u8>(args[2]) catch (error) {
         return 1;
     };
     if request.len() != 60 and request.len() != 84 and request.len() != 88
@@ -578,7 +578,7 @@ fn main(): i32 {
     if not preview_develop_plan.valid(edits) {
         return 5;
     }
-    const source = fs.read_bytes(args[1]) catch (error) {
+    const source = fs.read<[:]u8>(args[1]) catch (error) {
         return 1;
     };
     if source.len() < 8 or source.len() > 512 * 1024 * 1024 {
@@ -609,7 +609,7 @@ fn main(): i32 {
             return 4;
         }
         if request.len() == 312 {
-            const baseline_bytes = fs.read_bytes(args[4]) catch (error) {
+            const baseline_bytes = fs.read<[:]u8>(args[4]) catch (error) {
                 return 1;
             };
             if baseline_bytes.len() != 8 {
@@ -654,7 +654,7 @@ fn main(): i32 {
             return curve_status as i32;
         }
     }
-    fs.write_bytes(args[3], output[..]) catch (error) {
+    fs.write<[]const u8>(args[3], output[..]) catch (error) {
         return 1;
     };
     return 0;

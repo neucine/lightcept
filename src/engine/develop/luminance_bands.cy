@@ -85,7 +85,7 @@ pub fn apply(asset: BandAsset, red: f64, green: f64, blue: f64): BandResult {
     } else if y > 0.0 {
         ev = asset.black_ev + (asset.middle_ev - asset.black_ev) * (y / 0.18);
     }
-    const gain = math.pow_f64(2.0, ev);
+    const gain = math.pow<f64>(2.0, ev);
     const result: BandResult = {
         valid: true,
         status: 0,

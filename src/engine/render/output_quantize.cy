@@ -7,11 +7,11 @@ pub const algorithm_version: u32 = 1;
 pub const maximum_pixels: usize = 16777216;
 
 pub fn channel8(encoded: f64): u8 {
-    return math.round_f64(encoded * 255.0) as u8;
+    return math.round<f64>(encoded * 255.0) as u8;
 }
 
 pub fn channel16(encoded: f64): u16 {
-    return math.round_f64(encoded * 65535.0) as u16;
+    return math.round<f64>(encoded * 65535.0) as u16;
 }
 
 fn shape(input_len: usize, output_len: usize,

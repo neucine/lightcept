@@ -2,7 +2,7 @@
 import std.math;
 
 pub fn exposure_gain_native(ev: f64): f64 {
-    return math.pow_f64(2.0, ev);
+    return math.pow<f64>(2.0, ev);
 }
 
 pub fn exposure_gain(ev: f64): f64 {
@@ -33,7 +33,7 @@ pub fn encode_channel(red: f64, green: f64, blue: f64, channel: i32): f64 {
     if linear <= 0.0031308 {
         return (12.92 * linear) as f64;
     }
-    return (1.055 * (math.pow_f64(linear as f64, 0.4166666666666667) as f64) - 0.055) as f64;
+    return (1.055 * (math.pow<f64>(linear as f64, 0.4166666666666667) as f64) - 0.055) as f64;
 }
 
 // Diagnostic split of the accepted fused output operation. These functions
@@ -65,7 +65,7 @@ pub fn srgb_transfer(linear: f64): f64 {
     if linear <= 0.0031308 {
         return (12.92 * (linear as f64)) as f64;
     }
-    return (1.055 * (math.pow_f64(linear, 0.4166666666666667) as f64) - 0.055) as f64;
+    return (1.055 * (math.pow<f64>(linear, 0.4166666666666667) as f64) - 0.055) as f64;
 }
 
 pub fn encode_channel_split(red: f64, green: f64, blue: f64, channel: i32): f64 {

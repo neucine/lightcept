@@ -74,7 +74,7 @@ fn locus_normal(kelvin: f64): [2]f64 {
     const cooler = locus_uv(1000000.0 / bounded(mired - 1.0, 1.0, 1000000.0));
     const du = cooler[0] - warmer[0];
     const dv = cooler[1] - warmer[1];
-    const length = math.sqrt_f64((du * du + dv * dv) as f64) as f64;
+    const length = math.sqrt<f64>((du * du + dv * dv) as f64) as f64;
     if du < 0.0 {
         return [dv / length, -du / length];
     }

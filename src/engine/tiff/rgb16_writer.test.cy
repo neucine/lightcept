@@ -13,7 +13,7 @@ fn cancel(context: usize): bool {
 }
 
 test "RGB16 TIFF writes top-left pixels and the pinned output ICC" {
-    const icc = fs.read_bytes("src/engine/assets/sRGB2014.icc") catch (error) {
+    const icc = fs.read<[:]u8>("src/engine/assets/sRGB2014.icc") catch (error) {
         assert(false);
         return;
     };
