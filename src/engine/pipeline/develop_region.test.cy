@@ -46,22 +46,21 @@ test "developed source regions match full preview at corners and interior with d
         full[0..].ptr, 768, width, height, 0.0, edit, no_cancel, 0
     ) == 0);
     const requests: [3]develop_region.Rect = [{
-            left: 0,
-            top: 0,
-            width: 5,
-            height: 5
-        }, {
-            left: 6,
-            top: 4,
-            width: 4,
-            height: 4
-        }, {
-            left: 12,
-            top: 9,
-            width: 4,
-            height: 3
-        }
-    ];
+        left: 0,
+        top: 0,
+        width: 5,
+        height: 5
+    }, {
+        left: 6,
+        top: 4,
+        width: 4,
+        height: 4
+    }, {
+        left: 12,
+        top: 9,
+        width: 4,
+        height: 3
+    }];
     var request_index: usize = 0;
     while request_index < 3 {
         const request = requests[request_index];

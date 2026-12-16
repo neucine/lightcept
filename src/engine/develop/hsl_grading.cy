@@ -340,10 +340,9 @@ pub fn grade_pixel(red: f64, green: f64, blue: f64,
         return [red, green, blue];
     }
     const rotated = hue.rotate(red, green, blue, {
-            version: hue.algorithm_version,
-            angle_degrees: node.hue_degrees
-        }
-    );
+        version: hue.algorithm_version,
+        angle_degrees: node.hue_degrees
+    });
     const chroma = linear_chroma.apply_native(rotated[0], rotated[1], rotated[2], node.chroma_gain);
     const gain = output_color.exposure_gain_native(node.luminance_ev);
     return [chroma.red * gain, chroma.green * gain, chroma.blue * gain];

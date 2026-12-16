@@ -6,16 +6,15 @@ import .engine.develop.channel_mixer;
 
 fn curve(middle: f64): tone_curve.CurveAsset {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: middle
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: middle
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     return {
         version: 1,
         strength: 1.0,
@@ -42,15 +41,14 @@ fn source(): develop_replay.WorkingSourceIdentity {
 
 test "exact headless replay pin repeats the same composed sample" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_exposure,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }, {
-            id: edit_plan.edit_blacks,
-            mode: edit_plan.mode_target,
-            value: 0.05
-        }
-    ];
+        id: edit_plan.edit_exposure,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }, {
+        id: edit_plan.edit_blacks,
+        mode: edit_plan.mode_target,
+        value: 0.05
+    }];
     const compiled = edit_plan.compile(requests);
     assert(compiled.valid);
     var mixer = channel_mixer.neutral_asset();
@@ -95,16 +93,15 @@ test "replay pin rejects changed plan mixer and curve before processing" {
 
 test "invalid assets cannot produce a replay pin" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.0,
-            output: 0.5
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.0,
+        output: 0.5
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const bad: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,

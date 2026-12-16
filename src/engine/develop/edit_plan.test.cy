@@ -22,43 +22,42 @@ test "logical edit plan declares typed stages without rendering" {
 
 test "logical edit compilation resolves target and delta without pixel buffers" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_contrast,
-            mode: edit_plan.mode_target,
-            value: 40.0
-        }, {
-            id: edit_plan.edit_exposure,
-            mode: edit_plan.mode_delta,
-            value: 0.5
-        }, {
-            id: edit_plan.edit_blacks,
-            mode: edit_plan.mode_target,
-            value: 0.0625
-        }, {
-            id: edit_plan.edit_shadows,
-            mode: edit_plan.mode_target,
-            value: 0.5
-        }, {
-            id: edit_plan.edit_contrast,
-            mode: edit_plan.mode_delta,
-            value: -15.0
-        }, {
-            id: edit_plan.edit_highlights,
-            mode: edit_plan.mode_target,
-            value: -0.5
-        }, {
-            id: edit_plan.edit_whites,
-            mode: edit_plan.mode_target,
-            value: 0.25
-        }, {
-            id: edit_plan.edit_linear_chroma,
-            mode: edit_plan.mode_target,
-            value: 1.25
-        }, {
-            id: edit_plan.edit_vibrance,
-            mode: edit_plan.mode_target,
-            value: 0.4
-        }
-    ];
+        id: edit_plan.edit_contrast,
+        mode: edit_plan.mode_target,
+        value: 40.0
+    }, {
+        id: edit_plan.edit_exposure,
+        mode: edit_plan.mode_delta,
+        value: 0.5
+    }, {
+        id: edit_plan.edit_blacks,
+        mode: edit_plan.mode_target,
+        value: 0.0625
+    }, {
+        id: edit_plan.edit_shadows,
+        mode: edit_plan.mode_target,
+        value: 0.5
+    }, {
+        id: edit_plan.edit_contrast,
+        mode: edit_plan.mode_delta,
+        value: -15.0
+    }, {
+        id: edit_plan.edit_highlights,
+        mode: edit_plan.mode_target,
+        value: -0.5
+    }, {
+        id: edit_plan.edit_whites,
+        mode: edit_plan.mode_target,
+        value: 0.25
+    }, {
+        id: edit_plan.edit_linear_chroma,
+        mode: edit_plan.mode_target,
+        value: 1.25
+    }, {
+        id: edit_plan.edit_vibrance,
+        mode: edit_plan.mode_target,
+        value: 0.4
+    }];
     const result = edit_plan.compile(requests);
     assert(result.valid and result.status == 0 and result.failure_index == 9);
     assert(result.plan.version == edit_plan.plan_version);
@@ -87,15 +86,14 @@ test "invalid edits fail atomically with the offending index" {
     }];
     assert(edit_plan.compile(bad_mode).status == 2);
     const overflow: [:]edit_plan.EditRequest = [{
-            id: 1,
-            mode: 1,
-            value: 2.0
-        }, {
-            id: 2,
-            mode: 1,
-            value: 0.2
-        }
-    ];
+        id: 1,
+        mode: 1,
+        value: 2.0
+    }, {
+        id: 2,
+        mode: 1,
+        value: 0.2
+    }];
     const result = edit_plan.compile(overflow);
     assert(not result.valid and result.status == 3 and result.failure_index == 1);
     assert(result.plan.exposure_ev == 0.0 and result.plan.black_offset == 0.0);

@@ -18,19 +18,18 @@ test "neutral scalar plan retains signed channels and highlight headroom" {
 
 test "compiled scalar plan follows fixed exposure black and white order" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_whites,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }, {
-            id: edit_plan.edit_blacks,
-            mode: edit_plan.mode_target,
-            value: 0.05
-        }, {
-            id: edit_plan.edit_exposure,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }
-    ];
+        id: edit_plan.edit_whites,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }, {
+        id: edit_plan.edit_blacks,
+        mode: edit_plan.mode_target,
+        value: 0.05
+    }, {
+        id: edit_plan.edit_exposure,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }];
     const compiled = edit_plan.compile(requests);
     assert(compiled.valid);
     const dark: develop_sample.SampleRgb = {
@@ -95,11 +94,10 @@ test "scalar executor rejects nonfinite input" {
 
 test "scalar executor discards nonfinite stage output" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_exposure,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }
-    ];
+        id: edit_plan.edit_exposure,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }];
     const compiled = edit_plan.compile(requests);
     assert(compiled.valid);
     const large = output_color.exposure_gain_native(1023.0);
@@ -115,24 +113,22 @@ test "scalar executor discards nonfinite stage output" {
 
 test "optional curve runs after scalar whites and rejects invalid assets" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_whites,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }
-    ];
+        id: edit_plan.edit_whites,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }];
     const compiled = edit_plan.compile(requests);
     assert(compiled.valid);
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const curve: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -147,16 +143,15 @@ test "optional curve runs after scalar whites and rejects invalid assets" {
     // Whites sees its exact 0.5 pivot first, then the curve maps 0.5 to 0.6.
     assert(result.valid and result.pixel.red > 0.599999 and result.pixel.red < 0.600001);
     const invalid_nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.0,
-            output: 0.5
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.0,
+        output: 0.5
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const invalid: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -171,16 +166,15 @@ test "mixer runs before luminance curve in the asset chain" {
     mixer.red_from_green = 1.0;
     mixer.green_from_red = 1.0;
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const curve: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,

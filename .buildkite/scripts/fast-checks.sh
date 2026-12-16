@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 export PATH="$HOME/.cyna/current/bin:/opt/homebrew/bin:$PATH"
-test "$(cyna version 2>&1)" = "cyna 0.9.2" || { echo "Cyna 0.9.2 required" >&2; exit 1; }
+test "$(cyna version 2>&1)" = "cyna 0.9.3" || { echo "Cyna 0.9.3 required" >&2; exit 1; }
 
 z3_lib=/opt/homebrew/opt/z3/lib/libz3.4.15.dylib
 if [ ! -f "$z3_lib" ]; then

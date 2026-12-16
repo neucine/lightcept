@@ -66,45 +66,42 @@ test "batch copies one neutral sample to output" {
 
 test "bounded batch applies the fixed plan to independent working samples" {
     const requests: [:]edit_plan.EditRequest = [{
-            id: edit_plan.edit_exposure,
-            mode: edit_plan.mode_target,
-            value: 1.0
-        }, {
-            id: edit_plan.edit_blacks,
-            mode: edit_plan.mode_target,
-            value: 0.05
-        }
-    ];
+        id: edit_plan.edit_exposure,
+        mode: edit_plan.mode_target,
+        value: 1.0
+    }, {
+        id: edit_plan.edit_blacks,
+        mode: edit_plan.mode_target,
+        value: 0.05
+    }];
     const compiled = edit_plan.compile(requests);
     assert(compiled.valid);
     const input: [3]develop_sample.SampleRgb = [{
-            red: 0.1,
-            green: 0.1,
-            blue: 0.1
-        }, {
-            red: 0.5,
-            green: 0.5,
-            blue: 0.5
-        }, {
-            red: -0.1,
-            green: -0.1,
-            blue: -0.1
-        }
-    ];
+        red: 0.1,
+        green: 0.1,
+        blue: 0.1
+    }, {
+        red: 0.5,
+        green: 0.5,
+        blue: 0.5
+    }, {
+        red: -0.1,
+        green: -0.1,
+        blue: -0.1
+    }];
     var output: [3]develop_sample.SampleRgb = [{
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }, {
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }, {
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }
-    ];
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }, {
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }, {
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }];
     const result = develop_batch.apply(compiled.plan, input[..], output[..], 3, no_cancel);
     assert(result.valid and result.status == 0 and result.processed == 3);
     assert(output[0].red > 0.149999 and output[0].red < 0.150001);
@@ -113,25 +110,23 @@ test "bounded batch applies the fixed plan to independent working samples" {
 
 test "cancellation before commit preserves every output sample" {
     const input: [2]develop_sample.SampleRgb = [{
-            red: 0.1,
-            green: 0.1,
-            blue: 0.1
-        }, {
-            red: 0.2,
-            green: 0.2,
-            blue: 0.2
-        }
-    ];
+        red: 0.1,
+        green: 0.1,
+        blue: 0.1
+    }, {
+        red: 0.2,
+        green: 0.2,
+        blue: 0.2
+    }];
     var output: [2]develop_sample.SampleRgb = [{
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }, {
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }
-    ];
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }, {
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }];
     const result = develop_batch.apply(edit_plan.neutral_plan(), input[..], output[..], 2, | index | {
         return index >= 1;
     });
@@ -142,25 +137,23 @@ test "cancellation before commit preserves every output sample" {
 test "invalid sample shape and budget preserve caller output" {
     const infinity = core.positive_infinity64();
     const input: [2]develop_sample.SampleRgb = [{
-            red: 0.1,
-            green: 0.1,
-            blue: 0.1
-        }, {
-            red: infinity,
-            green: 0.2,
-            blue: 0.2
-        }
-    ];
+        red: 0.1,
+        green: 0.1,
+        blue: 0.1
+    }, {
+        red: infinity,
+        green: 0.2,
+        blue: 0.2
+    }];
     var output: [2]develop_sample.SampleRgb = [{
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }, {
-            red: 9.0,
-            green: 9.0,
-            blue: 9.0
-        }
-    ];
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }, {
+        red: 9.0,
+        green: 9.0,
+        blue: 9.0
+    }];
     const invalid = develop_batch.apply(edit_plan.neutral_plan(), input[..], output[..], 2, no_cancel);
     assert(not invalid.valid and invalid.status == 4 and invalid.failure_index == 1);
     assert(output[0].red == 9.0 and output[1].red == 9.0);

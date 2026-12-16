@@ -82,35 +82,32 @@ fn cancel(context: usize): bool {
 
 fn asset(red_mid: f64): rgb_gradation.Asset {
     const red: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: red_mid
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: red_mid
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const green: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const blue: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.25
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.25
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     return {
         version: rgb_gradation.algorithm_version,
         domain: rgb_gradation.srgb_domain(),

@@ -13,19 +13,18 @@ fn close(left: f32, right: f64): bool {
 
 fn fixture(primaries: u32): chroma_map.ChromaMapAsset {
     const table: [:]chroma_map.Delta = [{
-            cb: 0.0,
-            cr: 0.0
-        }, {
-            cb: 0.0,
-            cr: 0.0
-        }, {
-            cb: 0.2,
-            cr: 0.0
-        }, {
-            cb: 0.2,
-            cr: 0.0
-        }
-    ];
+        cb: 0.0,
+        cr: 0.0
+    }, {
+        cb: 0.0,
+        cr: 0.0
+    }, {
+        cb: 0.2,
+        cr: 0.0
+    }, {
+        cb: 0.2,
+        cr: 0.0
+    }];
     return {
         version: chroma_map.algorithm_version,
         primaries: primaries,

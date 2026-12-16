@@ -10,13 +10,12 @@ fn cancel(context: usize): bool {
 
 test "two-node identity curve retains signed RGB and headroom" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -32,16 +31,15 @@ test "two-node identity curve retains signed RGB and headroom" {
 
 test "tone curve image interpolates and extrapolates a scene strip" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -63,13 +61,12 @@ test "tone curve image interpolates and extrapolates a scene strip" {
 
 test "tone curve image rejects shape source and cancellation" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -92,19 +89,18 @@ test "tone curve image rejects shape source and cancellation" {
 
 test "bounded curve interpolates and extrapolates analytically" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.25,
-            output: 0.30
-        }, {
-            input: 0.75,
-            output: 0.70
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.25,
+        output: 0.30
+    }, {
+        input: 0.75,
+        output: 0.70
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 0.5,
@@ -114,19 +110,18 @@ test "bounded curve interpolates and extrapolates analytically" {
     // First segment maps 0.125 to 0.15; half strength gives 0.1375.
     assert(shadow.valid and shadow.red > 0.137499 and shadow.red < 0.137501);
     const nodes2: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.25,
-            output: 0.30
-        }, {
-            input: 0.75,
-            output: 0.70
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.25,
+        output: 0.30
+    }, {
+        input: 0.75,
+        output: 0.70
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const full: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -135,19 +130,18 @@ test "bounded curve interpolates and extrapolates analytically" {
     const signed = tone_curve.apply(full, -0.1, -0.1, -0.1);
     assert(signed.valid and signed.red > -0.120001 and signed.red < -0.119999);
     const nodes3: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.25,
-            output: 0.30
-        }, {
-            input: 0.75,
-            output: 0.70
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.25,
+        output: 0.30
+    }, {
+        input: 0.75,
+        output: 0.70
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const high_asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -159,16 +153,15 @@ test "bounded curve interpolates and extrapolates analytically" {
 
 test "curve shifts luminance equally without changing channel differences" {
     const nodes: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -181,19 +174,18 @@ test "curve shifts luminance equally without changing channel differences" {
 
 test "curve rejects malformed assets and nonfinite samples" {
     const duplicate: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.4
-        }, {
-            input: 0.5,
-            output: 0.6
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.4
+    }, {
+        input: 0.5,
+        output: 0.6
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const bad: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -203,16 +195,15 @@ test "curve rejects malformed assets and nonfinite samples" {
     const rejected = tone_curve.apply(bad, 0.2, 0.2, 0.2);
     assert(not rejected.valid and rejected.status == 1);
     const steep: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.1,
-            output: 0.8
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.1,
+        output: 0.8
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const steep_asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,
@@ -220,13 +211,12 @@ test "curve rejects malformed assets and nonfinite samples" {
     };
     assert(not tone_curve.valid(&steep_asset));
     const identity: [:]tone_curve.CurveNode = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const asset: tone_curve.CurveAsset = {
         version: 1,
         strength: 1.0,

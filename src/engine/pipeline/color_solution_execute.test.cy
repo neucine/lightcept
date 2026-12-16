@@ -15,35 +15,32 @@ fn hash(value: u8): [32]u8 {
 
 fn curves(midpoint: f64): rgb_gradation.Asset {
     const red: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: midpoint
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: midpoint
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const identity: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     const blue: [:]rgb_gradation.Node = [{
-            input: 0.0,
-            output: 0.0
-        }, {
-            input: 0.5,
-            output: 0.25
-        }, {
-            input: 1.0,
-            output: 1.0
-        }
-    ];
+        input: 0.0,
+        output: 0.0
+    }, {
+        input: 0.5,
+        output: 0.25
+    }, {
+        input: 1.0,
+        output: 1.0
+    }];
     return {
         version: rgb_gradation.algorithm_version,
         domain: rgb_gradation.srgb_domain(),
@@ -108,19 +105,18 @@ fn scene_request(asset_hash: [32]u8, width: usize, height: usize): color_solutio
 
 fn chroma_asset(primaries: u32): chroma_map.ChromaMapAsset {
     const table: [:]chroma_map.Delta = [{
-            cb: 0.0,
-            cr: 0.0
-        }, {
-            cb: 0.0,
-            cr: 0.0
-        }, {
-            cb: 0.2,
-            cr: 0.0
-        }, {
-            cb: 0.2,
-            cr: 0.0
-        }
-    ];
+        cb: 0.0,
+        cr: 0.0
+    }, {
+        cb: 0.0,
+        cr: 0.0
+    }, {
+        cb: 0.2,
+        cr: 0.0
+    }, {
+        cb: 0.2,
+        cr: 0.0
+    }];
     return {
         version: chroma_map.algorithm_version,
         primaries: primaries,

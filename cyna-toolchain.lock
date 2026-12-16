@@ -1,7 +1,7 @@
 # Reproducible source inputs for the Lightcept Cyna compiler.
-cyna_version=0.9.2
+cyna_version=0.9.3
 cyna_repository=https://github.com/neucine/cyna.git
-cyna_commit=b7bd449b1d3f4a3f33218ccc39dc8a9ee4a5d719
+cyna_commit=22bc7e68f9cc8a6abd5804e1ff1102bf0af14c75
 zig_libraries_repository=https://github.com/neucine/zig-libs.git
 zig_libraries_commit=c5b61fbdd2c7c02d875212e7111a27be3aaf2f17
 zig_version=0.17.0

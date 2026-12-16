@@ -48,17 +48,16 @@ test "brush stroke history unions separate marks" {
         y: 0.5
     }];
     const strokes: [:]brush.Stroke = [{
-            first: 0,
-            count: 1,
-            radius_pixels: 0.5,
-            inner_fraction: 0.0
-        }, {
-            first: 1,
-            count: 1,
-            radius_pixels: 0.5,
-            inner_fraction: 0.0
-        }
-    ];
+        first: 0,
+        count: 1,
+        radius_pixels: 0.5,
+        inner_fraction: 0.0
+    }, {
+        first: 1,
+        count: 1,
+        radius_pixels: 0.5,
+        inner_fraction: 0.0
+    }];
     const asset: brush.BrushAsset = {
         version: 1,
         points: points,
