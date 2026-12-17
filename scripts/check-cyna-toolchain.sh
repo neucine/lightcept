@@ -2,6 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 source "$root/cyna-toolchain.lock"
+expected_cyna_version="${CYNA_EXPECT_VERSION:-$cyna_version}"
 compiler="${1:-${LIGHTCEPT_CYNA_COMPILER:-$root/target/cyna-toolchain/cyna/zig-out/bin/cyna}}"
 receipt="$root/target/cyna-toolchain/receipt"
 if [[ ! -x "$compiler" || ! -f "$receipt" ]]; then
@@ -27,13 +28,17 @@ else
 fi
 for key in "${keys[@]}"; do
   recorded="$(awk -F= -v key="$key" '$1 == key {print $2}' "$receipt")"
-  if [[ "$recorded" != "${!key}" ]]; then
+  expected="${!key}"
+  if [[ "$key" == "cyna_version" ]]; then
+    expected="$expected_cyna_version"
+  fi
+  if [[ "$recorded" != "$expected" ]]; then
     echo "Cyna setup receipt is stale: $key" >&2
     exit 1
   fi
 done
 version="$("$compiler" version 2>&1)"
-if [[ "$version" != "cyna $cyna_version" ]]; then
+if [[ "$version" != "cyna $expected_cyna_version" ]]; then
   echo "Cyna version mismatch: $version" >&2
   exit 1
 fi
