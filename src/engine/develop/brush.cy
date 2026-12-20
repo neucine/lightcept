@@ -155,7 +155,7 @@ pub fn build(width: usize, height: usize, asset: &const BrushAsset, output: []f3
         }
         const x = (pixel % width) as f64 + 0.5;
         const y = (pixel / width) as f64 + 0.5;
-        const rounded = math.to_f32_rounded(coverage(asset, x, y));
+        const rounded = math.f64_to_f32_rounded(coverage(asset, x, y));
         if rounded is value {
             output[pixel] = value;
         } else {

@@ -89,7 +89,7 @@ pub fn build(input: []const f32, width: usize, height: usize, asset: RangeAsset,
         const y = 0.2627 * (input[index] as f64)
         + 0.6780 * (input[index + 1] as f64)
         + 0.0593 * (input[index + 2] as f64);
-        const rounded = math.to_f32_rounded(coverage(asset, y));
+        const rounded = math.f64_to_f32_rounded(coverage(asset, y));
         if rounded is value {
             output[pixel] = value;
         } else {

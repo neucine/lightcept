@@ -103,7 +103,7 @@ fn enqueue(input: []const f32, pixel: usize,
     if tail >= queue.len() {
         return tail;
     }
-    const rounded = math.to_f32_rounded(belief);
+    const rounded = math.f64_to_f32_rounded(belief);
     if rounded is value {
         output[pixel] = value;
     } else {

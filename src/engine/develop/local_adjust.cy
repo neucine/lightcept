@@ -59,7 +59,7 @@ pub fn composite(base: []const f32, edited: []const f32, mask: []const f32,
                 const result = mix(base[index] as f64, edited[index] as f64,
                     weight as f64, amount_percent
                 );
-                const rounded = math.to_f32_rounded(result);
+                const rounded = math.f64_to_f32_rounded(result);
                 if rounded is sample {
                     if not core.finite_sample(sample) {
                         return 4;
@@ -84,7 +84,7 @@ pub fn composite(base: []const f32, edited: []const f32, mask: []const f32,
             var channel: usize = 0;
             while channel < 3 {
                 const index = pixel * 3 + channel;
-                const rounded = math.to_f32_rounded(mix(base[index] as f64,
+                const rounded = math.f64_to_f32_rounded(mix(base[index] as f64,
                     edited[index] as f64, mask[pixel] as f64, amount_percent
                 ));
                 if rounded is sample {

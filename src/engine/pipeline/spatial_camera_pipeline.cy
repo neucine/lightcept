@@ -153,9 +153,9 @@ pub fn prepare_camera(normalized: []const f32, source_width: usize, source_heigh
     if neutral[0] < 0.05 or neutral[0] > 8.0 or neutral[1] < 0.05 or neutral[1] > 8.0 or neutral[2] < 0.05 or neutral[2] > 8.0 {
         return 5;
     }
-    const red_gain = math.to_f32_rounded(white_balance.camera_neutral_gain(neutral[0] as f64) as f64);
-    const green_gain = math.to_f32_rounded(white_balance.camera_neutral_gain(neutral[1] as f64) as f64);
-    const blue_gain = math.to_f32_rounded(white_balance.camera_neutral_gain(neutral[2] as f64) as f64);
+    const red_gain = math.f64_to_f32_rounded(white_balance.camera_neutral_gain(neutral[0] as f64) as f64);
+    const green_gain = math.f64_to_f32_rounded(white_balance.camera_neutral_gain(neutral[1] as f64) as f64);
+    const blue_gain = math.f64_to_f32_rounded(white_balance.camera_neutral_gain(neutral[2] as f64) as f64);
     var gain: [3]f32 = [0.0, 0.0, 0.0];
     if red_gain is red {
         gain[0] = red;

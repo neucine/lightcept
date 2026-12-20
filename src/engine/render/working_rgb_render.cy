@@ -273,7 +273,7 @@ pub fn render_working_rgb16_with_detail(input: *const f64, input_len: usize,
         var texture_frame: [:]f32 = [: channels]f32;
         var index: usize = 0;
         while index < channels {
-            const rounded = math.to_f32_rounded(read_double(input, tile_top * width * 3 + index));
+            const rounded = math.f64_to_f32_rounded(read_double(input, tile_top * width * 3 + index));
             if rounded is value {
                 source.push(value);
             } else {
@@ -363,7 +363,7 @@ pub fn render_working_rgba8_with_clarity(input: *const f64, input_len: usize,
     var staged: [:]f64 = [: input_len]f64;
     var index: usize = 0;
     while index < input_len {
-        const rounded = math.to_f32_rounded(read_double(input, index));
+        const rounded = math.f64_to_f32_rounded(read_double(input, index));
         if rounded is value {
             source.push(value);
         } else {
@@ -431,7 +431,7 @@ pub fn render_working_rgba8_with_detail(input: *const f64, input_len: usize,
     var staged: [:]f64 = [: input_len]f64;
     var index: usize = 0;
     while index < input_len {
-        const rounded = math.to_f32_rounded(read_double(input, index));
+        const rounded = math.f64_to_f32_rounded(read_double(input, index));
         if rounded is value {
             source.push(value);
         } else {

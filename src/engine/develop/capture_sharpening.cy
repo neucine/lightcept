@@ -160,7 +160,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: SharpenAsse
             var channel: usize = 0;
             while channel < 3 {
                 if change != 0.0 {
-                    const rounded = math.to_f32_rounded(input[index + channel] as f64 + change);
+                    const rounded = math.f64_to_f32_rounded(input[index + channel] as f64 + change);
                     if rounded is value {
                         if not core.finite_sample(value) {
                             return 4;
@@ -189,7 +189,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: SharpenAsse
                 if change == 0.0 {
                     output[index + channel] = input[index + channel];
                 } else {
-                    const rounded = math.to_f32_rounded(input[index + channel] as f64 + change);
+                    const rounded = math.f64_to_f32_rounded(input[index + channel] as f64 + change);
                     if rounded is value {
                         output[index + channel] = value;
                     } else {

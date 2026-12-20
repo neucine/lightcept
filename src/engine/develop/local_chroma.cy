@@ -91,7 +91,7 @@ pub fn apply(input: []const f32, mask: []const f32, width: usize, height: usize,
                         return 4;
                     }
                     if pass == 1 {
-                        const rounded = math.to_f32_rounded(result[channel]);
+                        const rounded = math.f64_to_f32_rounded(result[channel]);
                         if rounded is value {
                             output[offset + channel] = value;
                         } else {

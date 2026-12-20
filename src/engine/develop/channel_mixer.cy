@@ -137,7 +137,7 @@ pub fn apply_image(input: []const f32, width: usize, height: usize,
                         return 4;
                     }
                     if pass == 1 {
-                        const rounded = math.to_f32_rounded(value);
+                        const rounded = math.f64_to_f32_rounded(value);
                         if rounded is sample {
                             output[offset + channel] = sample;
                         } else {

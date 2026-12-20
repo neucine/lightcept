@@ -335,7 +335,7 @@ pub fn apply_image(input: []const f32, width: usize, height: usize,
                     if not finite_bounded(result[channel], 16.0) {
                         return 4;
                     }
-                    const rounded = math.to_f32_rounded(result[channel]);
+                    const rounded = math.f64_to_f32_rounded(result[channel]);
                     if rounded is value {
                         if pass == 1 {
                             output[offset + channel] = value;

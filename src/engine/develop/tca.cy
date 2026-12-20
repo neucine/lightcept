@@ -158,7 +158,7 @@ fn sample(input: []const f32, width: usize, height: usize,
     if change < -asset.maximum_change {
         change = -asset.maximum_change;
     }
-    return math.to_f32_rounded(center + change);
+    return math.f64_to_f32_rounded(center + change);
 }
 
 // Immutable row-major f32 Bayer input and disjoint same-extent output.

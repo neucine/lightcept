@@ -139,7 +139,7 @@ pub fn apply(input: []const f32, width: usize, height: usize,
                     while channel < 3 {
                         var value = input[index + channel];
                         if change != 0.0 {
-                            const rounded = math.to_f32_rounded(input[index + channel] as f64 + change);
+                            const rounded = math.f64_to_f32_rounded(input[index + channel] as f64 + change);
                             if rounded is result {
                                 value = result;
                             } else {

@@ -79,7 +79,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: GrainAsset,
                     return 3;
                 }
                 if asset.amplitude != 0.0 {
-                    const rounded = math.to_f32_rounded(sample as f64 + noise);
+                    const rounded = math.f64_to_f32_rounded(sample as f64 + noise);
                     if rounded is value {
                         if not core.finite_sample(value) {
                             return 4;
@@ -108,7 +108,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: GrainAsset,
                 if asset.amplitude == 0.0 {
                     output[index + channel] = input[index + channel];
                 } else {
-                    const rounded = math.to_f32_rounded(input[index + channel] as f64 + noise);
+                    const rounded = math.f64_to_f32_rounded(input[index + channel] as f64 + noise);
                     if rounded is value {
                         output[index + channel] = value;
                     } else {

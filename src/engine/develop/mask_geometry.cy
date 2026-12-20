@@ -68,7 +68,7 @@ pub fn build(width: usize, height: usize, asset: EllipseAsset, output: []f32,
         while column < width {
             const x = (column as f64 + 0.5) / (width as f64);
             const y = (row as f64 + 0.5) / (height as f64);
-            const rounded = math.to_f32_rounded(coverage(asset, x, y));
+            const rounded = math.f64_to_f32_rounded(coverage(asset, x, y));
             if rounded is value {
                 output[row * width + column] = value;
             } else {

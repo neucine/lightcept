@@ -153,7 +153,7 @@ pub fn build(asset: &const MaskAsset, map_x: []const f32, map_y: []const f32,
                     return 4;
                 }
                 if pass == 1 {
-                    const rounded = math.to_f32_rounded(value);
+                    const rounded = math.f64_to_f32_rounded(value);
                     if rounded is sample {
                         output[index] = sample;
                     } else {

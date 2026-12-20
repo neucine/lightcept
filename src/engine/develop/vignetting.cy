@@ -104,7 +104,7 @@ pub fn apply(input: []const f32, width: usize, height: usize,
                             return 3;
                         }
                     } else {
-                        const rounded = math.to_f32_rounded(
+                        const rounded = math.f64_to_f32_rounded(
                             (input[index + channel] as f64) * factor
                         );
                         if rounded is value {

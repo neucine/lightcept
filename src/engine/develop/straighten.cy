@@ -121,7 +121,7 @@ fn sample(input: []const f32, width: usize, height: usize,
     + fx * (input[(y0 * width + x1) * 3 + channel] as f64);
     const lower = (1.0 - fx) * (input[(y1 * width + x0) * 3 + channel] as f64)
     + fx * (input[(y1 * width + x1) * 3 + channel] as f64);
-    return math.to_f32_rounded((1.0 - fy) * upper + fy * lower);
+    return math.f64_to_f32_rounded((1.0 - fy) * upper + fy * lower);
 }
 
 fn sample_f64(input: []const f64, width: usize, height: usize,

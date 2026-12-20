@@ -366,7 +366,7 @@ pub fn demosaic_rows_f32(normalized: []const f32, width: usize,
     }
     var index: usize = 0;
     while index < channels {
-        const rounded = math.to_f32_rounded(band[index]);
+        const rounded = math.f64_to_f32_rounded(band[index]);
         if rounded is value {
             camera[row * width * 3 + index] = value;
         } else {

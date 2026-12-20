@@ -149,7 +149,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: NoiseAsset,
             var channel: usize = 0;
             while channel < 3 {
                 if asset.strength != 0.0 and asset.maximum_change != 0.0 {
-                    const rounded = math.to_f32_rounded(filtered_channel(input, width, height,
+                    const rounded = math.f64_to_f32_rounded(filtered_channel(input, width, height,
                         column, row, channel, asset
                     ));
                     if rounded is result {
@@ -179,7 +179,7 @@ pub fn apply(input: []const f32, width: usize, height: usize, asset: NoiseAsset,
                 if asset.strength == 0.0 or asset.maximum_change == 0.0 {
                     output[index + channel] = input[index + channel];
                 } else {
-                    const rounded = math.to_f32_rounded(filtered_channel(input, width, height,
+                    const rounded = math.f64_to_f32_rounded(filtered_channel(input, width, height,
                         column, row, channel, asset
                     ));
                     if rounded is result {

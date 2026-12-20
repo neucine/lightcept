@@ -118,7 +118,7 @@ fn filtered(input: []const f32, width: usize, height: usize,
     if change < -asset.maximum_change {
         change = -asset.maximum_change;
     }
-    return math.to_f32_rounded(center + change);
+    return math.f64_to_f32_rounded(center + change);
 }
 
 // Input/output are disjoint row-major f32 mosaics with the CFA phase at (0,0).

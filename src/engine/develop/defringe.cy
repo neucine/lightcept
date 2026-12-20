@@ -156,7 +156,7 @@ fn adjusted(input: []const f32, width: usize, height: usize,
     if channel == 2 {
         change = blue_change;
     }
-    return math.to_f32_rounded((input[index + channel] as f64) + scale * change);
+    return math.f64_to_f32_rounded((input[index + channel] as f64) + scale * change);
 }
 
 // Input and disjoint output are interleaved f32 RGB. Same-phase neighbors

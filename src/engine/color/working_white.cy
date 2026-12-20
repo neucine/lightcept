@@ -73,7 +73,7 @@ pub fn apply(input: []const f32, width: usize, height: usize,
                     if factor == 1.0 {
                         output[channel] = value;
                     } else {
-                        const rounded = math.to_f32_rounded(result);
+                        const rounded = math.f64_to_f32_rounded(result);
                         if rounded is converted {
                             output[channel] = converted;
                         } else {

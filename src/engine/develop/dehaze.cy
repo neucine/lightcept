@@ -48,7 +48,7 @@ fn adjusted(input: f32, transmission: f32, channel: usize, asset: HazeAsset): ?f
     if change < -asset.maximum_change {
         change = -asset.maximum_change;
     }
-    return math.to_f32_rounded(center + change);
+    return math.f64_to_f32_rounded(center + change);
 }
 
 // Immutable interleaved RGB, one transmission f32 per pixel, and disjoint

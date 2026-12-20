@@ -451,7 +451,7 @@ pub fn apply_image(input: []const f32, width: usize, height: usize,
                     } else {
                         graded = sample(asset.blue[..], value as f64);
                     }
-                    const rounded = math.to_f32_rounded(graded);
+                    const rounded = math.f64_to_f32_rounded(graded);
                     if rounded is next {
                         if pass == 1 {
                             output[offset + channel] = next;

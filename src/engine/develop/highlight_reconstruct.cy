@@ -132,7 +132,7 @@ fn reconstructed(input: []const f32, clip: []const u8,
     if result > center + asset.maximum_change {
         result = center + asset.maximum_change;
     }
-    return math.to_f32_rounded(result);
+    return math.f64_to_f32_rounded(result);
 }
 
 // Immutable row-major f32 mosaic and u8 clip evidence, disjoint f32 output.
